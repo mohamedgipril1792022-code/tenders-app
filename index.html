@@ -39,6 +39,11 @@ main{max-width:980px;margin:auto;padding:8px 16px 60px;display:grid;gap:12px}
 .card.red .dead span,.card.amb .dead span{color:inherit}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
 .meta b{color:var(--tx);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+a.sh{text-decoration:none;font-weight:700;border-radius:10px;padding:7px 14px;font-size:14px;color:#fff;display:inline-flex;align-items:center;gap:6px}
+a.sh::before{content:'↗';font-weight:400}
+a.sh.wa{background:#1fa855}
+a.sh.tg{background:#2a96d6}
 a.go{justify-self:start;background:var(--acc);color:#05121f;text-decoration:none;font-weight:700;border-radius:10px;padding:7px 16px;font-size:14px}
 .empty,.err{text-align:center;color:var(--mut);padding:40px 10px}
 .err{color:var(--red)}
@@ -78,6 +83,11 @@ function left(t){const c=pd(t.closing);return c?Math.round((c-today())/864e5):nu
 function cls(n){return n===null?'':n<0?'closed':n<=3?'red':n<=7?'amb':'ok'}
 function label(n){if(n===null)return['—','غير محدد'];if(n<0)return['انتهت','قفل '+toAr(-n)+' يوم'];if(n===0)return['اليوم','آخر يوم'];if(n===1)return['غدًا','يوم واحد'];if(n===2)return['يومين','متبقي'];return[toAr(n)+' أيام','متبقي']}
 function isUrl(u){try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch(e){return false}}
+function shareText(t,withUrl){const L=['📑 '+t.title];if(t.entity)L.push('🏛 '+t.entity);L.push('🌍 '+t.country+(t.number?' · '+t.number:''));L.push('⏳ آخر موعد: '+fmt(t.closing));const f=[t.fee,t.deposit].filter(Boolean).join(' · ');if(f)L.push('💰 '+f);if(withUrl&&isUrl(t.url))L.push('🔗 '+t.url);return L.join('\n')}
+function shareBtns(t){const u=isUrl(t.url)?t.url:'https://mohamedgipril1792022-code.github.io/tenders-app/';
+  const wa='https://wa.me/?text='+encodeURIComponent(shareText(t,true));
+  const tg='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(shareText(t,false));
+  return '<a class="sh wa" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على واتساب">واتساب</a><a class="sh tg" href="'+esc(tg)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تليجرام">تليجرام</a>'}
 function render(){
   const q=$('#q').value.trim().toLowerCase(),sc=$('#showClosed').checked;
   const cs=['الكل',...ORDER.filter(c=>DATA.some(t=>t.country===c)||true),...[...new Set(DATA.map(t=>t.country))].filter(c=>!ORDER.includes(c))];
@@ -92,7 +102,7 @@ function render(){
     +'<div class="dead"><b>'+esc(big)+'</b><span>'+esc(small)+' · يقفل '+fmt(t.closing)+'</span></div></div>'
     +'<div class="ttl">'+esc(t.title)+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
     +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
-    +(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+'</article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+    +'<div class="acts">'+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'</div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
 }
 $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){country=b.dataset.c;render()}};
 $('#q').oninput=render;$('#showClosed').onchange=render;
