@@ -1,0 +1,52 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Give this build its own version number
+        run: |
+          code=$(( 1000 + ${{ github.run_number }} ))
+          sed -i "s/versionCode [0-9]*/versionCode $code/" android/app/build.gradle
+          sed -i "s/versionName '[0-9.]*'/versionName '$code'/" android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
+      - name: Build APK
+        working-directory: android
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk tenders.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tenders-apk
+          path: tenders.apk
+      - name: Publish to the "latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: مناقصاتي
+          body: "حمّل tenders.apk وثبّته على الموبايل."
+          files: tenders.apk
+          make_latest: true
