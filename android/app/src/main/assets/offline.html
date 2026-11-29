@@ -146,7 +146,7 @@ function render(){
     +'<div class="tl"><span class="cat">'+esc(catOf(t))+'</span><select class="st s-'+stk+'" data-sel="'+esc(id)+'" aria-label="حالة التقديم">'+STS.map(([k,nm])=>'<option value="'+k+'"'+(k===stk?' selected':'')+'>'+nm+'</option>').join('')+'</select></div>'
     +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
     +'<details class="docs" data-det="'+esc(id)+'"'+(OPEN.has(id)?' open':'')+'><summary>📋 المستندات المطلوبة ('+toAr(dn)+'/'+toAr(DOCS.length)+')</summary>'+DOCS.map(d=>'<label><input type="checkbox" data-doc="'+esc(id)+'" data-k="'+esc(d)+'"'+(dd[d]?' checked':'')+'> '+d+'</label>').join('')+'</details>'
-    +'<div class="acts"><a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>'+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button></div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+    +'<div class="acts">'+(isUrl(t.booklet_url)?'<a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>':'')+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button></div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
 }
 function wrap(ctx,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const tr=line?line+' '+w:w;if(ctx.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr});out.push(line)});return out}
 function wrapChars(ctx,text,maxW){const out=[];let line='';for(const ch of String(text)){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -190,7 +190,7 @@ $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){country=b.dat
 $('#q').oninput=render;$('#showClosed').onchange=render;
 const EMBED={
  "updated": "2026-11-29",
- "updated_at": "2026-11-29T19:39:47+02:00",
+ "updated_at": "2026-11-29T23:23:54+02:00",
  "tenders": [
   {
    "id": "eg-gcs-6-2026-2027",
@@ -203,20 +203,8 @@ const EMBED={
    "fee": "",
    "deposit": "",
    "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
-   "category": "مالي"
-  },
-  {
-   "id": "qa-monaqasat-5418-2026",
-   "country": "قطر",
-   "number": "5418/2026",
-   "title": "public tender for provision of field audit services across multiple scopes for four charitable associations",
-   "entity": "هيئة تنظيم الأعمال الخيرية (Regulatory Authority for Charitable Activities)",
-   "published": "2026-11-12",
-   "closing": "2026-12-02",
-   "fee": "500 ريال قطري",
-   "deposit": "22,000 ريال قطري",
-   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1",
-   "category": "مالي"
+   "category": "مالي",
+   "booklet_url": null
   },
   {
    "id": "tn-tuneps-20261100455",
@@ -226,23 +214,11 @@ const EMBED={
    "entity": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
    "published": "2026-11-06",
    "closing": "2026-12-09",
-   "fee": "",
-   "deposit": "",
+   "fee": "0 (مجاني)",
+   "deposit": "0 TND",
    "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
-   "category": "بيئي"
-  },
-  {
-   "id": "iq-dgmarket-118489455",
-   "country": "العراق",
-   "number": "118489455",
-   "title": "Scope Of Audit Consultant Services For Basra Oil Company (B.O.C)",
-   "entity": "شركة نفط البصرة (Basra Oil Company)",
-   "published": "2026-11-27",
-   "closing": "2026-12-15",
-   "fee": "",
-   "deposit": "",
-   "url": "https://www2.dgmarket.com/Notice/118489455",
-   "category": "مالي"
+   "category": "بيئي",
+   "booklet_url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
   }
  ]
 };
@@ -252,7 +228,7 @@ function load(manual){
   if(busy)return;busy=true;const b=$('#rf');b.disabled=true;b.textContent='⏳ جاري التحديث…';
   const t0=Date.now();
   return fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);window.__offline=0;return r.json()}).catch(()=>{if(DATA.length&&window.__tried)throw new Error('offline');window.__tried=1;window.__offline=1;return EMBED}).then(j=>{
-    DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title&&isUrl(t.booklet_url));
+    DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title&&(t.country==='مصر'||isUrl(t.booklet_url)));
     UPD=j.updated_at||j.updated||null;lastLoad=Date.now();showUpd();render();
     return manual?'✓ اتحدّث':''
   }).catch(e=>{
