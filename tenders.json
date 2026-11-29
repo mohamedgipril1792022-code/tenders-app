@@ -1,0 +1,53 @@
+{
+  "updated": "2026-11-29",
+  "tenders": [
+    {
+      "id": "eg-6-2026-2027",
+      "country": "مصر",
+      "number": "عملية 6/2026/2027",
+      "title": "التعاقد مع مكتب مراجعة خارجى لأعداد تقرير محاسبى سنوى لمشروع المجمع التعليمى التكنولوجى بأسيوط",
+      "entity": "صندوق تطوير التعليم",
+      "published": "2026-11-24",
+      "closing": "2026-12-01",
+      "fee": "",
+      "deposit": "",
+      "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9"
+    },
+    {
+      "id": "qa-5418-2026",
+      "country": "قطر",
+      "number": "5418/2026",
+      "title": "Field audit services for four charitable associations",
+      "entity": "هيئة تنظيم الأعمال الخيرية",
+      "published": "2026-11-12",
+      "closing": "2026-12-02",
+      "fee": "كراسة 500 ريال",
+      "deposit": "تأمين 22000 ريال",
+      "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1"
+    },
+    {
+      "id": "iq-dgmarket-118489455",
+      "country": "العراق",
+      "number": "",
+      "title": "Scope Of Audit Consultant Services For Basra Oil Company",
+      "entity": "شركة نفط البصرة",
+      "published": "2026-11-27",
+      "closing": "2026-12-15",
+      "fee": "",
+      "deposit": "",
+      "url": "https://www2.dgmarket.com/Notice/118489455"
+    },
+    {
+      "id": "tn-ao-20261100455",
+      "country": "تونس",
+      "number": "A.O 20261100455",
+      "title": "Environmental & social compliance audit",
+      "entity": "Ministère de l'Equipement",
+      "published": "2026-11-06",
+      "closing": "2026-12-09",
+      "fee": "",
+      "deposit": "",
+      "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+    }
+  ]
+}
