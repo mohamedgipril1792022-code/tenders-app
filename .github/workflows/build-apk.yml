@@ -30,24 +30,22 @@ jobs:
       - name: Give this build its own version number
         run: |
           code=$(( 1000 + ${{ github.run_number }} ))
-          for m in app radar; do
+          for m in app; do
             sed -i "s/versionCode [0-9]*/versionCode $code/" android/$m/build.gradle
             sed -i "s/versionName '[0-9.]*'/versionName '$code'/" android/$m/build.gradle
             grep -E 'versionCode|versionName' android/$m/build.gradle
           done
       - name: Build APK
         working-directory: android
-        run: gradle :app:assembleRelease :radar:assembleRelease --no-daemon
+        run: gradle :app:assembleRelease --no-daemon
       - name: Rename APK
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk tenders.apk
-          cp android/radar/build/outputs/apk/release/radar-release.apk radar.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apks
           path: |
             tenders.apk
-            radar.apk
       - name: Publish to the "latest" release
         uses: softprops/action-gh-release@v2
         with:
@@ -56,5 +54,4 @@ jobs:
           body: "حمّل tenders.apk وثبّته على الموبايل."
           files: |
             tenders.apk
-            radar.apk
           make_latest: true
