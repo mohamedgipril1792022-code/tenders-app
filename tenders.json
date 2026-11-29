@@ -1,6 +1,6 @@
 {
  "updated": "2026-11-29",
- "updated_at": "2026-11-29T19:25:52+02:00",
+ "updated_at": "2026-11-29T19:39:47+02:00",
  "tenders": [
   {
    "id": "eg-gcs-6-2026-2027",
@@ -12,7 +12,8 @@
    "closing": "2026-12-01",
    "fee": "",
    "deposit": "",
-   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9"
+   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+   "category": "مالي"
   },
   {
    "id": "qa-monaqasat-5418-2026",
@@ -24,7 +25,8 @@
    "closing": "2026-12-02",
    "fee": "500 ريال قطري",
    "deposit": "22,000 ريال قطري",
-   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1"
+   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1",
+   "category": "مالي"
   },
   {
    "id": "tn-tuneps-20261100455",
@@ -36,7 +38,8 @@
    "closing": "2026-12-09",
    "fee": "",
    "deposit": "",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
+   "category": "بيئي"
   },
   {
    "id": "iq-dgmarket-118489455",
@@ -48,7 +51,8 @@
    "closing": "2026-12-15",
    "fee": "",
    "deposit": "",
-   "url": "https://www2.dgmarket.com/Notice/118489455"
+   "url": "https://www2.dgmarket.com/Notice/118489455",
+   "category": "مالي"
   }
  ]
 }

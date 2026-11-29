@@ -47,6 +47,27 @@ a.sh.tg{background:#2a96d6}
 a.go{justify-self:start;background:var(--acc);color:#05121f;text-decoration:none;font-weight:700;border-radius:10px;padding:7px 16px;font-size:14px}
 .empty,.err{text-align:center;color:var(--mut);padding:40px 10px}
 .err{color:var(--red)}
+
+.card.star{border-color:#d4a017;box-shadow:0 0 0 1px rgba(212,160,23,.35)}
+.starb{background:transparent;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--mut);padding:0 4px}
+.starb.on{color:#f5c518}
+.tl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select.st{background:#1d2a38;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px}
+select.st.s-study{border-color:var(--amb);color:var(--amb)}
+select.st.s-apply{border-color:var(--acc);color:var(--acc)}
+select.st.s-done{border-color:var(--ok);color:var(--ok)}
+.cat{background:#2a2540;color:#b9a7ff;border-radius:8px;padding:2px 10px;font-size:13px}
+button.sh{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:7px 14px;font-size:14px;color:#fff;background:#7c5cff}
+details.docs{background:#131c26;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+details.docs summary{cursor:pointer;font-size:14px;color:var(--mut)}
+details.docs label{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:15px;cursor:pointer}
+details.docs input{width:18px;height:18px}
+.cc{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.cc .chip{border:0;border-radius:0;background:transparent}
+.cc .chip.on{background:var(--acc)}
+.cc .x{background:transparent;border:0;border-inline-start:1px solid var(--line);color:var(--mut);cursor:pointer;padding:6px 9px;font-size:14px}
+.cc.off .chip{text-decoration:line-through;opacity:.55}
+.lbl{color:var(--mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -56,6 +77,8 @@ a.go{justify-self:start;background:var(--acc);color:#05121f;text-decoration:none
 </header>
 <div class="bar"><input type="search" id="q" placeholder="🔎 بحث بالعنوان أو الجهة أو الرقم"></div>
 <div class="bar" id="chips"></div>
+<div class="bar"><span class="lbl">التصنيف:</span><span id="cats" style="display:contents"></span></div>
+<div class="bar"><span class="lbl">الحالة:</span><span id="sts" style="display:contents"></span></div>
 <div class="bar"><label class="tg"><input type="checkbox" id="showClosed"> إظهار المناقصات المنتهية</label><span class="sub" id="cnt"></span></div>
 <main id="list"></main>
 <script>
@@ -88,27 +111,85 @@ function shareBtns(t){const u=isUrl(t.url)?t.url:'https://mohamedgipril1792022-c
   const wa='https://wa.me/?text='+encodeURIComponent(shareText(t,true));
   const tg='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(shareText(t,false));
   return '<a class="sh wa" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على واتساب">واتساب</a><a class="sh tg" href="'+esc(tg)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تليجرام">تليجرام</a>'}
+const CATS=['مالي','بيئي','ضريبي','أنظمة','أخرى'];
+const STS=[['new','جديدة'],['study','قيد الدراسة'],['apply','هقدم'],['done','قدمت']];
+const DOCS=['كراسة الشروط','التأمين الابتدائي','السجل التجاري','البطاقة الضريبية','العرض الفني','العرض المالي'];
+const SK='mnq-v1';
+let ST={star:{},status:{},docs:{},hide:[]};
+try{const x=JSON.parse(localStorage.getItem(SK)||'{}');ST=Object.assign(ST,x)}catch(e){}
+function saveST(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
+let catF='الكل',stF='الكل';const OPEN=new Set();
+const tid=t=>String(t.id||((t.number||'')+'|'+t.title));
+const catOf=t=>CATS.includes(t.category)?t.category:'أخرى';
+const stOf=t=>ST.status[tid(t)]||'new';
+const stName=k=>(STS.find(x=>x[0]===k)||STS[0])[1];
 function render(){
   const q=$('#q').value.trim().toLowerCase(),sc=$('#showClosed').checked;
-  const cs=['الكل',...ORDER.filter(c=>DATA.some(t=>t.country===c)||true),...[...new Set(DATA.map(t=>t.country))].filter(c=>!ORDER.includes(c))];
-  const vis=DATA.filter(t=>sc||(left(t)===null||left(t)>=0));
-  $('#chips').innerHTML=cs.map(c=>{const n=c==='الكل'?vis.length:vis.filter(t=>t.country===c).length;return '<button class="chip'+(c===country?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+toAr(n)+'</small></button>'}).join('');
-  const rows=vis.filter(t=>(country==='الكل'||t.country===country)&&(!q||[t.title,t.entity,t.number,t.country].join(' ').toLowerCase().includes(q)));
-  rows.sort((a,b)=>{const ia=ORDER.indexOf(a.country),ib=ORDER.indexOf(b.country);const ca=left(a)<0?1:0,cb=left(b)<0?1:0;if(ca!==cb)return ca-cb;if(country==='الكل'&&ia!==ib)return (ia<0?99:ia)-(ib<0?99:ib);const la=left(a),lb=left(b);return (la===null?9e9:la)-(lb===null?9e9:lb)});
-  $('#cnt').textContent=toAr(rows.length)+' مناقصة';
-  $('#list').innerHTML=rows.length?rows.map(t=>{const n=left(t),[big,small]=label(n);
+  const cs=['الكل',...ORDER,...[...new Set(DATA.map(t=>t.country))].filter(c=>!ORDER.includes(c))];
+  const base=DATA.filter(t=>(sc||(left(t)===null||left(t)>=0))&&!ST.hide.includes(catOf(t)));
+  $('#chips').innerHTML=cs.map(c=>{const n=c==='الكل'?base.length:base.filter(t=>t.country===c).length;return '<button class="chip'+(c===country?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+toAr(n)+'</small></button>'}).join('');
+  const visAll=DATA.filter(t=>sc||(left(t)===null||left(t)>=0));
+  $('#cats').innerHTML=['الكل',...CATS].map(c=>{if(c==='الكل')return '<button class="chip'+(catF==='الكل'?' on':'')+'" data-cat="الكل">الكل<small>'+toAr(base.length)+'</small></button>';
+    const off=ST.hide.includes(c),n=visAll.filter(t=>catOf(t)===c).length;
+    return '<span class="cc'+(off?' off':'')+'"><button class="chip'+(catF===c&&!off?' on':'')+'" data-cat="'+c+'">'+c+'<small>'+toAr(n)+'</small></button><button class="x" data-hide="'+c+'" title="'+(off?'إظهار':'إخفاء')+' '+c+'" aria-label="'+(off?'إظهار':'إخفاء')+' '+c+'">'+(off?'👁':'🙈')+'</button></span>'}).join('');
+  $('#sts').innerHTML=[['الكل','الكل'],...STS].map(([k,n])=>{const c=k==='الكل'?base.length:base.filter(t=>stOf(t)===k).length;return '<button class="chip'+(stF===k?' on':'')+'" data-st="'+k+'">'+n+'<small>'+toAr(c)+'</small></button>'}).join('');
+  const rows=base.filter(t=>(country==='الكل'||t.country===country)&&(catF==='الكل'||catOf(t)===catF)&&(stF==='الكل'||stOf(t)===stF)&&(!q||[t.title,t.entity,t.number,t.country].join(' ').toLowerCase().includes(q)));
+  rows.sort((a,b)=>{const sa=ST.star[tid(a)]?0:1,sb=ST.star[tid(b)]?0:1;if(sa!==sb)return sa-sb;const ia=ORDER.indexOf(a.country),ib=ORDER.indexOf(b.country);const ca=left(a)<0?1:0,cb=left(b)<0?1:0;if(ca!==cb)return ca-cb;if(country==='الكل'&&ia!==ib)return (ia<0?99:ia)-(ib<0?99:ib);const la=left(a),lb=left(b);return (la===null?9e9:la)-(lb===null?9e9:lb)});
+  const hid=ST.hide.length?' · '+toAr(DATA.filter(t=>ST.hide.includes(catOf(t))&&(sc||(left(t)===null||left(t)>=0))).length)+' مخفية':'';
+  $('#cnt').textContent=toAr(rows.length)+' مناقصة'+hid;
+  $('#list').innerHTML=rows.length?rows.map(t=>{const n=left(t),[big,small]=label(n),id=tid(t),star=!!ST.star[id],stk=stOf(t),dd=ST.docs[id]||{},dn=DOCS.filter(d=>dd[d]).length;
     const fee=[t.fee,t.deposit].filter(Boolean).map(esc).join(' · ');
-    return '<article class="card '+cls(n)+'"><div class="top"><div><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span></div>'
+    return '<article class="card '+cls(n)+(star?' star':'')+'" data-id="'+esc(id)+'"><div class="top"><div><button class="starb'+(star?' on':'')+'" data-star="'+esc(id)+'" aria-label="'+(star?'إلغاء المتابعة':'متابعة')+'" title="'+(star?'إلغاء المتابعة':'متابعة')+'">'+(star?'★':'☆')+'</button><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span></div>'
     +'<div class="dead"><b>'+esc(big)+'</b><span>'+esc(small)+' · يقفل '+fmt(t.closing)+'</span></div></div>'
     +'<div class="ttl">'+esc(t.title)+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
+    +'<div class="tl"><span class="cat">'+esc(catOf(t))+'</span><select class="st s-'+stk+'" data-sel="'+esc(id)+'" aria-label="حالة التقديم">'+STS.map(([k,nm])=>'<option value="'+k+'"'+(k===stk?' selected':'')+'>'+nm+'</option>').join('')+'</select></div>'
     +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
-    +'<div class="acts">'+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'</div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+    +'<details class="docs" data-det="'+esc(id)+'"'+(OPEN.has(id)?' open':'')+'><summary>📋 المستندات المطلوبة ('+toAr(dn)+'/'+toAr(DOCS.length)+')</summary>'+DOCS.map(d=>'<label><input type="checkbox" data-doc="'+esc(id)+'" data-k="'+esc(d)+'"'+(dd[d]?' checked':'')+'> '+d+'</label>').join('')+'</details>'
+    +'<div class="acts">'+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button></div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
 }
+function wrap(ctx,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const tr=line?line+' '+w:w;if(ctx.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr});out.push(line)});return out}
+function wrapChars(ctx,text,maxW){const out=[];let line='';for(const ch of String(text)){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+function cardImage(t){
+  const W=1080,P=64,F='"Segoe UI",Tahoma,Arial,sans-serif',c=document.createElement('canvas'),ctx=c.getContext('2d');
+  const n=left(t),[big,small]=label(n),col=n===null?'#8ea0b3':n<0?'#8ea0b3':n<=3?'#ff4d4f':n<=7?'#f5a524':'#2ecc8f';
+  const fee=[t.fee,t.deposit].filter(Boolean).join(' · ');
+  const rows=[['الجهة',t.entity||'—'],['الدولة',t.country+(t.number?' · '+t.number:'')],['تاريخ النشر',fmt(t.published)],['آخر موعد',fmt(t.closing)]];if(fee)rows.push(['الرسوم',fee]);
+  c.width=W;c.height=3000;ctx.direction='rtl';ctx.textAlign='right';
+  ctx.font='bold 46px '+F;const tl=wrap(ctx,t.title,W-2*P);
+  ctx.font='32px '+F;let h=150+tl.length*66+50+130+20;
+  rows.forEach(r=>{h+=wrap(ctx,r[1],W-2*P-210).length*46+14});
+  const lk=isUrl(t.url)?t.url:'';ctx.font='24px '+F;const ll=lk?wrapChars(ctx,lk,W-2*P):[];h+=ll.length*34+40+60;
+  c.height=h;ctx.direction='rtl';ctx.textAlign='right';
+  ctx.fillStyle='#0f1720';ctx.fillRect(0,0,W,h);
+  ctx.fillStyle='#17212c';ctx.fillRect(0,0,W,110);ctx.fillStyle=col;ctx.fillRect(W-14,0,14,h);
+  ctx.fillStyle='#3aa0ff';ctx.font='bold 44px '+F;ctx.fillText('مناقصاتي',W-P,72);
+  let y=150+10;ctx.fillStyle='#e8eef5';ctx.font='bold 46px '+F;tl.forEach(l=>{y+=66;ctx.fillText(l,W-P,y)});y+=50;
+  ctx.fillStyle=col+'33';ctx.fillRect(P,y,W-2*P,110);ctx.fillStyle=col;ctx.textAlign='center';ctx.font='bold 48px '+F;ctx.fillText(big+(n!==null&&n>=0?' · '+small:''),W/2,y+52);ctx.font='28px '+F;ctx.fillText('يقفل '+fmt(t.closing),W/2,y+92);y+=130;
+  ctx.textAlign='right';rows.forEach(r=>{ctx.font='bold 30px '+F;ctx.fillStyle='#8ea0b3';ctx.fillText(r[0],W-P,y+40);ctx.font='32px '+F;ctx.fillStyle='#e8eef5';const ls=wrap(ctx,r[1],W-2*P-210);ls.forEach((l,i)=>ctx.fillText(l,W-P-210,y+40+i*46));y+=ls.length*46+14});
+  if(ll.length){y+=24;ctx.direction='ltr';ctx.textAlign='left';ctx.font='24px '+F;ctx.fillStyle='#3aa0ff';ll.forEach(l=>{y+=34;ctx.fillText(l,P,y)})}
+  return c}
+function saveCard(t){
+  const c=cardImage(t),name='tender-'+String(tid(t)).replace(/[^\w-]+/g,'_').slice(0,40)+'.png';
+  const note=m=>{const e=$('#msg');e.textContent=m;setTimeout(()=>{if(e.textContent===m)e.textContent=''},4000)};
+  if(window.Android&&Android.saveImage){try{Android.saveImage(c.toDataURL('image/png').split(',')[1],name)}catch(e){note('⚠ تعذّر حفظ الصورة')}return}
+  c.toBlob(b=>{if(!b){note('⚠ تعذّر حفظ الصورة');return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note('✓ اتحفظت صورة البطاقة')},'image/png')}
+const byId=id=>DATA.find(t=>tid(t)===id);
+$('#list').addEventListener('click',e=>{const s=e.target.closest('[data-star]'),im=e.target.closest('[data-img]');
+  if(s){const id=s.dataset.star;if(ST.star[id])delete ST.star[id];else ST.star[id]=1;saveST();render()}
+  else if(im){const t=byId(im.dataset.img);if(t)saveCard(t)}});
+$('#list').addEventListener('change',e=>{const sel=e.target.closest('[data-sel]'),ck=e.target.closest('[data-doc]');
+  if(sel){ST.status[sel.dataset.sel]=sel.value;saveST();render()}
+  else if(ck){const id=ck.dataset.doc;ST.docs[id]=ST.docs[id]||{};if(ck.checked)ST.docs[id][ck.dataset.k]=1;else delete ST.docs[id][ck.dataset.k];saveST();render()}});
+$('#list').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('[data-det]');if(d){if(d.open)OPEN.add(d.dataset.det);else OPEN.delete(d.dataset.det)}},true);
+$('#cats').addEventListener('click',e=>{const h=e.target.closest('[data-hide]'),c=e.target.closest('[data-cat]');
+  if(h){const k=h.dataset.hide,i=ST.hide.indexOf(k);if(i>=0)ST.hide.splice(i,1);else{ST.hide.push(k);if(catF===k)catF='الكل'}saveST();render()}
+  else if(c){catF=c.dataset.cat;if(ST.hide.includes(catF)){ST.hide.splice(ST.hide.indexOf(catF),1);saveST()}render()}});
+$('#sts').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stF=b.dataset.st;render()}});
 $('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){country=b.dataset.c;render()}};
 $('#q').oninput=render;$('#showClosed').onchange=render;
 const EMBED={
  "updated": "2026-11-29",
- "updated_at": "2026-11-29T19:25:52+02:00",
+ "updated_at": "2026-11-29T19:39:47+02:00",
  "tenders": [
   {
    "id": "eg-gcs-6-2026-2027",
@@ -120,7 +201,8 @@ const EMBED={
    "closing": "2026-12-01",
    "fee": "",
    "deposit": "",
-   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9"
+   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
+   "category": "مالي"
   },
   {
    "id": "qa-monaqasat-5418-2026",
@@ -132,7 +214,8 @@ const EMBED={
    "closing": "2026-12-02",
    "fee": "500 ريال قطري",
    "deposit": "22,000 ريال قطري",
-   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1"
+   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1",
+   "category": "مالي"
   },
   {
    "id": "tn-tuneps-20261100455",
@@ -144,7 +227,8 @@ const EMBED={
    "closing": "2026-12-09",
    "fee": "",
    "deposit": "",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
+   "category": "بيئي"
   },
   {
    "id": "iq-dgmarket-118489455",
@@ -156,7 +240,8 @@ const EMBED={
    "closing": "2026-12-15",
    "fee": "",
    "deposit": "",
-   "url": "https://www2.dgmarket.com/Notice/118489455"
+   "url": "https://www2.dgmarket.com/Notice/118489455",
+   "category": "مالي"
   }
  ]
 };
