@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tenders.radar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.tenders.radar'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1'
+    }
+    signingConfigs {
+        tenders {
+            storeFile file('tenders.keystore')
+            storePassword 'tenders123'
+            keyAlias 'tenders'
+            keyPassword 'tenders123'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.tenders }
+        debug { signingConfig signingConfigs.tenders }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
