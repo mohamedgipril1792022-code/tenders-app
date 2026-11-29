@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مناقصاتي — مناقصات المراجعة المفتوحة</title>
+<style>
+:root{--bg:#0f1720;--panel:#17212c;--line:#263444;--tx:#e8eef5;--mut:#8ea0b3;--acc:#3aa0ff;--red:#ff4d4f;--amb:#f5a524;--ok:#2ecc8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:18px 16px 8px;max-width:980px;margin:auto}
+h1{margin:0;font-size:24px}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.bar{max-width:980px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
+.chip{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#05121f;font-weight:700}
+.chip small{opacity:.75;margin-inline-start:4px}
+label.tg{color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+main{max-width:980px;margin:auto;padding:8px 16px 60px;display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.card.red{border-inline-start-color:var(--red)}
+.card.amb{border-inline-start-color:var(--amb)}
+.card.ok{border-inline-start-color:var(--ok)}
+.card.closed{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.ctry{background:#223244;border-radius:8px;padding:2px 10px;font-size:13px;color:var(--acc);font-weight:700}
+.no{color:var(--mut);font-size:13px;direction:ltr;unicode-bidi:plaintext}
+.ttl{font-size:17px;font-weight:700;unicode-bidi:plaintext}
+.ent{color:var(--mut);font-size:14px;unicode-bidi:plaintext}
+.dead{text-align:center;min-width:130px;border-radius:12px;padding:6px 12px;background:#1d2a38}
+.dead b{display:block;font-size:20px}
+.dead span{font-size:12px;color:var(--mut)}
+.card.red .dead{background:rgba(255,77,79,.15);color:var(--red)}
+.card.amb .dead{background:rgba(245,165,36,.15);color:var(--amb)}
+.card.red .dead span,.card.amb .dead span{color:inherit}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--tx);font-weight:600}
+a.go{justify-self:start;background:var(--acc);color:#05121f;text-decoration:none;font-weight:700;border-radius:10px;padding:7px 16px;font-size:14px}
+.empty,.err{text-align:center;color:var(--mut);padding:40px 10px}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+<h1>📑 مناقصاتي</h1>
+<div class="sub" id="upd">جاري التحميل…</div>
+</header>
+<div class="bar"><input type="search" id="q" placeholder="🔎 بحث بالعنوان أو الجهة أو الرقم"></div>
+<div class="bar" id="chips"></div>
+<div class="bar"><label class="tg"><input type="checkbox" id="showClosed"> إظهار المناقصات المنتهية</label><span class="sub" id="cnt"></span></div>
+<main id="list"></main>
+<script>
+const ORDER=['مصر','قطر','السعودية','البحرين','الأردن','تونس','اليمن','العراق'];
+const $=s=>document.querySelector(s);
+const AR='٠١٢٣٤٥٦٧٨٩';
+const toAr=s=>String(s).replace(/\d/g,d=>AR[d]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA=[],country='الكل';
+let UPD=null;
+function plural(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10)?toAr(n)+' '+few:toAr(n)+' '+many}
+function ago(ms){const m=Math.floor(ms/6e4);if(m<1)return 'الآن';if(m<60)return 'منذ '+plural(m,'دقيقة','دقيقتين','دقائق','دقيقة');
+  const h=Math.floor(m/60);if(h<24)return 'منذ '+plural(h,'ساعة','ساعتين','ساعات','ساعة');
+  const d=Math.floor(h/24);return 'منذ '+plural(d,'يوم','يومين','أيام','يومًا')}
+function showUpd(){const el=$('#upd');if(!UPD){el.textContent='';return}
+  const t=new Date(UPD);if(isNaN(t)){el.textContent='';return}
+  const ms=Math.max(0,Date.now()-t.getTime());
+  el.textContent='آخر تحديث '+ago(ms)+(window.__offline?' (نسخة مضمّنة — مفيش اتصال)':'');el.title=t.toLocaleString('ar-EG')}
+setInterval(showUpd,60000);
+
+function pd(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function fmt(s){const d=pd(s);return d?toAr(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()):'—'}
+function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function left(t){const c=pd(t.closing);return c?Math.round((c-today())/864e5):null}
+function cls(n){return n===null?'':n<0?'closed':n<=3?'red':n<=7?'amb':'ok'}
+function label(n){if(n===null)return['—','غير محدد'];if(n<0)return['انتهت','قفل '+toAr(-n)+' يوم'];if(n===0)return['اليوم','آخر يوم'];if(n===1)return['غدًا','يوم واحد'];if(n===2)return['يومين','متبقي'];return[toAr(n)+' أيام','متبقي']}
+function isUrl(u){try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch(e){return false}}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),sc=$('#showClosed').checked;
+  const cs=['الكل',...ORDER.filter(c=>DATA.some(t=>t.country===c)||true),...[...new Set(DATA.map(t=>t.country))].filter(c=>!ORDER.includes(c))];
+  const vis=DATA.filter(t=>sc||(left(t)===null||left(t)>=0));
+  $('#chips').innerHTML=cs.map(c=>{const n=c==='الكل'?vis.length:vis.filter(t=>t.country===c).length;return '<button class="chip'+(c===country?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+toAr(n)+'</small></button>'}).join('');
+  const rows=vis.filter(t=>(country==='الكل'||t.country===country)&&(!q||[t.title,t.entity,t.number,t.country].join(' ').toLowerCase().includes(q)));
+  rows.sort((a,b)=>{const ia=ORDER.indexOf(a.country),ib=ORDER.indexOf(b.country);const ca=left(a)<0?1:0,cb=left(b)<0?1:0;if(ca!==cb)return ca-cb;if(country==='الكل'&&ia!==ib)return (ia<0?99:ia)-(ib<0?99:ib);const la=left(a),lb=left(b);return (la===null?9e9:la)-(lb===null?9e9:lb)});
+  $('#cnt').textContent=toAr(rows.length)+' مناقصة';
+  $('#list').innerHTML=rows.length?rows.map(t=>{const n=left(t),[big,small]=label(n);
+    const fee=[t.fee,t.deposit].filter(Boolean).map(esc).join(' · ');
+    return '<article class="card '+cls(n)+'"><div class="top"><div><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span></div>'
+    +'<div class="dead"><b>'+esc(big)+'</b><span>'+esc(small)+' · يقفل '+fmt(t.closing)+'</span></div></div>'
+    +'<div class="ttl">'+esc(t.title)+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
+    +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
+    +(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+'</article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){country=b.dataset.c;render()}};
+$('#q').oninput=render;$('#showClosed').onchange=render;
+const EMBED={
+ "updated": "2026-11-29",
+ "updated_at": "2026-11-29T19:25:52+02:00",
+ "tenders": [
+  {
+   "id": "eg-gcs-6-2026-2027",
+   "country": "مصر",
+   "number": "6/2026/2027",
+   "title": "التعاقد مع مكتب مراجعة خارجى لأعداد تقرير محاسبى سنوى لمشروع المجمع التعليمى التكنولوجى بأسيوط",
+   "entity": "صندوق تطوير التعليم",
+   "published": "2026-11-24",
+   "closing": "2026-12-01",
+   "fee": "",
+   "deposit": "",
+   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9"
+  },
+  {
+   "id": "qa-monaqasat-5418-2026",
+   "country": "قطر",
+   "number": "5418/2026",
+   "title": "public tender for provision of field audit services across multiple scopes for four charitable associations",
+   "entity": "هيئة تنظيم الأعمال الخيرية (Regulatory Authority for Charitable Activities)",
+   "published": "2026-11-12",
+   "closing": "2026-12-02",
+   "fee": "500 ريال قطري",
+   "deposit": "22,000 ريال قطري",
+   "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices/AvailableMinistriesTenders/1"
+  },
+  {
+   "id": "tn-tuneps-20261100455",
+   "country": "تونس",
+   "number": "20261100455",
+   "title": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
+   "entity": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
+   "published": "2026-11-06",
+   "closing": "2026-12-09",
+   "fee": "",
+   "deposit": "",
+   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+  },
+  {
+   "id": "iq-dgmarket-118489455",
+   "country": "العراق",
+   "number": "118489455",
+   "title": "Scope Of Audit Consultant Services For Basra Oil Company (B.O.C)",
+   "entity": "شركة نفط البصرة (Basra Oil Company)",
+   "published": "2026-11-27",
+   "closing": "2026-12-15",
+   "fee": "",
+   "deposit": "",
+   "url": "https://www2.dgmarket.com/Notice/118489455"
+  }
+ ]
+};
+const LIVE='https://mohamedgipril1792022-code.github.io/tenders-app/tenders.json';
+fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>{window.__offline=1;return EMBED}).then(j=>{
+  DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title);
+  UPD=j.updated_at||j.updated||null;showUpd();render()
+}).catch(e=>{$('#upd').textContent='';$('#list').innerHTML='<div class="err">تعذّر تحميل tenders.json ('+esc(e.message)+')</div>'});
+</script>
+</body>
+</html>
