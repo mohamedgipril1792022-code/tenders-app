@@ -11,6 +11,9 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",Taho
 header{padding:18px 16px 8px;max-width:980px;margin:auto}
 h1{margin:0;font-size:24px}
 .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:4px}
+#rf{padding:5px 14px;font-size:13px}
+#rf:disabled{opacity:.6;cursor:wait}
 .bar{max-width:980px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar input[type=search]{flex:1;min-width:180px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 .chip{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
@@ -44,7 +47,7 @@ a.go{justify-self:start;background:var(--acc);color:#05121f;text-decoration:none
 <body>
 <header>
 <h1>📑 مناقصاتي</h1>
-<div class="sub" id="upd">جاري التحميل…</div>
+<div class="hrow"><div class="sub" id="upd">جاري التحميل…</div><button class="chip" id="rf" type="button">🔄 تحديث</button><span class="sub" id="msg" role="status"></span></div>
 </header>
 <div class="bar"><input type="search" id="q" placeholder="🔎 بحث بالعنوان أو الجهة أو الرقم"></div>
 <div class="bar" id="chips"></div>
@@ -148,10 +151,25 @@ const EMBED={
  ]
 };
 const LIVE='https://mohamedgipril1792022-code.github.io/tenders-app/tenders.json';
-fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(()=>{window.__offline=1;return EMBED}).then(j=>{
-  DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title);
-  UPD=j.updated_at||j.updated||null;showUpd();render()
-}).catch(e=>{$('#upd').textContent='';$('#list').innerHTML='<div class="err">تعذّر تحميل tenders.json ('+esc(e.message)+')</div>'});
+let busy=false,lastLoad=0;
+function load(manual){
+  if(busy)return;busy=true;const b=$('#rf');b.disabled=true;b.textContent='⏳ جاري التحديث…';
+  const t0=Date.now();
+  return fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);window.__offline=0;return r.json()}).catch(()=>{if(DATA.length&&window.__tried)throw new Error('offline');window.__tried=1;window.__offline=1;return EMBED}).then(j=>{
+    DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title);
+    UPD=j.updated_at||j.updated||null;lastLoad=Date.now();showUpd();render();
+    return manual?'✓ اتحدّث':''
+  }).catch(e=>{
+    if(DATA.length){return '⚠ تعذّر التحديث — البيانات المعروضة هي آخر نسخة اتحمّلت'}
+    $('#upd').textContent='';$('#list').innerHTML='<div class="err">تعذّر تحميل tenders.json ('+esc(e.message)+')</div>';return ''
+  }).then(msg=>new Promise(r=>setTimeout(()=>r(msg),Math.max(0,500-(Date.now()-t0))))).then(msg=>{
+    busy=false;b.disabled=false;b.textContent='🔄 تحديث';
+    if(msg){const m=$('#msg');m.textContent=msg;setTimeout(()=>{if(m.textContent===msg)m.textContent=''},4000)}
+  })
+}
+$('#rf').onclick=()=>load(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>5*60e3)load(false)});
+load(false);
 </script>
 </body>
 </html>
