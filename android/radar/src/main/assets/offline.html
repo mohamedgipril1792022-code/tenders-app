@@ -389,7 +389,8 @@ function saveTrack(id,p){
 function removeTender(o){o.del=1;stamp();render();note("تم النقل لسلة الحذف ✓")}
 function blockTender(o){BLOCK.ids[tid(o)]=1;if(o.url)BLOCK.urls[o.url]=1;o.del=1;o.blk=1;stamp();render();note("اتستبعدت ومش هترجع في التحديثات ✓")}
 function restoreTender(o){o.del=0;if(o.blk){delete o.blk;delete BLOCK.ids[tid(o)];if(o.url)delete BLOCK.urls[o.url]}stamp();render();note("تم الاسترجاع ✓")}
-function showUpd(){var e=document.getElementById("upd");if(!e)return;if(!UPD){e.style.display="none";return}var d=new Date(UPD);if(isNaN(d.getTime())){e.style.display="none";return}e.style.display="";e.textContent="آخر تحديث: "+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+" – "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}
+function relAr(ms){var m=Math.floor(ms/60000);if(m<1)return "دلوقتي";if(m<60)return "منذ "+arN(m)+(m<=10?" دقائق":" دقيقة");var h=Math.floor(m/60);if(h<24)return "منذ "+arN(h)+(h<=10?" ساعات":" ساعة");var d=Math.floor(h/24);return "منذ "+arN(d)+(d<=10?" أيام":" يوم")}
+function showUpd(){var e=document.getElementById("upd");if(!e)return;var f=null;try{f=localStorage.getItem("tr-feed-at")}catch(x){}var d=new Date(f||UPD||"");if(isNaN(d.getTime())){e.style.display="none";return}e.style.display="";e.textContent="آخر تحديث "+relAr(Date.now()-d.getTime())+" · "+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+"، "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});e.title=d.toISOString()}
 function filt(list,dir){
   var q=fq.trim().toLowerCase();
   return list.filter(function(o){
@@ -793,6 +794,7 @@ function pullFeed(manual){
   function done(){feedBusy=false;if(b){b.disabled=false;b.textContent="⟳ تحديث"}}
   fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
     var rev=String((d&&d.rev)||(d&&d.updated)||""),last=null;try{last=localStorage.getItem("tr-feed-rev")}catch(e){}
+    var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}showUpd();
     var has=d&&((Array.isArray(d.tenders)&&d.tenders.length)||d.report||d.rejected);
     if(rev&&rev===last){if(manual)note("أنت على آخر تحديث");return}
     if(has)importText(JSON.stringify(d));else if(manual)note("أنت على آخر تحديث");
@@ -805,6 +807,7 @@ if("serviceWorker" in navigator&&/^https:/.test(location.protocol))navigator.ser
 loadLocal();showUpd();showVer();
 render();
 pullFeed(false);
+setInterval(showUpd,60000);
 
 </script>
 </body>
