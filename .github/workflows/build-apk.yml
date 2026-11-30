@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, keyfix]
     paths:
       - 'android/**'
       - '.github/workflows/build-apk.yml'
@@ -27,6 +27,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: |
+          echo "$KS_B64" | base64 -d > android/app/release.p12
+          cp android/app/release.p12 android/radar/release.p12
       - name: Give this build its own version number
         run: |
           code=$(( 1000 + ${{ github.run_number }} ))
@@ -37,6 +43,8 @@ jobs:
           done
       - name: Build APK
         working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
         run: gradle :app:assembleRelease --no-daemon
       - name: Rename APK
         run: |
@@ -47,6 +55,7 @@ jobs:
           path: |
             tenders.apk
       - name: Publish to the "latest" release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
