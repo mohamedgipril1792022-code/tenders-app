@@ -1,0 +1,5 @@
+
+# signing keys
+*.p12
+*.keystore
+*.jks

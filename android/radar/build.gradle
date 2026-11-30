@@ -12,10 +12,10 @@ android {
     }
     signingConfigs {
         tenders {
-            storeFile file('tenders.keystore')
-            storePassword 'tenders123'
-            keyAlias 'tenders'
-            keyPassword 'tenders123'
+            storeFile file('release.p12')
+            storePassword System.getenv('KS_PASS')
+            keyAlias 'app'
+            keyPassword System.getenv('KS_PASS')
         }
     }
     buildTypes {
