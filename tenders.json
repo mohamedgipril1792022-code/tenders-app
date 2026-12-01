@@ -1,34 +1,20 @@
 {
- "updated": "2026-11-29",
- "updated_at": "2026-11-29T23:23:54+02:00",
- "tenders": [
-  {
-   "id": "eg-gcs-6-2026-2027",
-   "country": "مصر",
-   "number": "6/2026/2027",
-   "title": "التعاقد مع مكتب مراجعة خارجى لأعداد تقرير محاسبى سنوى لمشروع المجمع التعليمى التكنولوجى بأسيوط",
-   "entity": "صندوق تطوير التعليم",
-   "published": "2026-11-24",
-   "closing": "2026-12-01",
-   "fee": "",
-   "deposit": "",
-   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
-   "category": "مالي",
-   "booklet_url": null
-  },
-  {
-   "id": "tn-tuneps-20261100455",
-   "country": "تونس",
-   "number": "20261100455",
-   "title": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
-   "entity": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
-   "published": "2026-11-06",
-   "closing": "2026-12-09",
-   "fee": "0 (مجاني)",
-   "deposit": "0 TND",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
-   "category": "بيئي",
-   "booklet_url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
-  }
- ]
+  "updated": "2026-12-01",
+  "updated_at": "2026-12-01T08:05:30+02:00",
+  "tenders": [
+    {
+      "id": "tn-tuneps-20261100455",
+      "country": "تونس",
+      "number": "20261100455",
+      "title": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
+      "entity": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
+      "published": "2026-11-06",
+      "closing": "2026-12-09",
+      "fee": "0 (مجاني)",
+      "deposit": "0 TND",
+      "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
+      "category": "بيئي",
+      "booklet_url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+    }
+  ]
 }
