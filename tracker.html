@@ -764,12 +764,26 @@ function showVer(){var b=document.getElementById("ver");if(!b)return;var v=VERS[
     x=el("div","bn ok");x.id="verbox";var ul=el("ul","verl");VERS.slice().reverse().forEach(function(r){ul.appendChild(el("li","","نسخة "+arN(r[0])+" – اتعملت "+vDate(r[1])+": "+r[2]))});
     x.appendChild(el("b","","تاريخ النسخ"));x.appendChild(ul);var p=document.getElementById("panel");p.parentNode.insertBefore(x,p);b.setAttribute("aria-expanded","true")}}
 
-var FEED="radar-data.json",feedBusy=false;
-function pullFeed(manual){return;
+var FEED="tenders.json",feedBusy=false;
+function convFeed(d){
+  if(!d||!Array.isArray(d.tenders))return d;
+  var cm={};COUNTRIES.forEach(function(c){cm[c.ar]=c.id});
+  var out=[];
+  d.tenders.forEach(function(x){
+    if(!x||typeof x!=="object")return;
+    if(x.t||x.c){out.push(x);return}
+    var c=cm[String(x.country||"").trim()]||(vC(x.country)?x.country:"");
+    out.push({id:x.id,c:c,cat:x.category||"",t:x.title||"",org:x.entity||"",d:x.closing||"",url:x.url||"",ref:x.number||"",fee:x.fee||"",bond:x.deposit||""});
+  });
+  var r={tenders:out};["rev","updated","updated_at"].forEach(function(k){if(d[k])r[k]=d[k]});
+  return r;
+}
+function pullFeed(manual){
   if(feedBusy)return;feedBusy=true;var b=document.getElementById("rfr");if(b){b.disabled=true;b.textContent="⟳ جاري…"}
   function done(){feedBusy=false;if(b){b.disabled=false;b.textContent="⟳ تحديث"}}
   fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-    var rev=String((d&&d.rev)||(d&&d.updated)||""),last=null;try{last=localStorage.getItem("tr-feed-rev")}catch(e){}
+    d=convFeed(d);
+    var rev=String((d&&d.rev)||(d&&d.updated_at)||(d&&d.updated)||""),last=null;try{last=localStorage.getItem("tr-feed-rev")}catch(e){}
     var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}showUpd();
     var has=d&&((Array.isArray(d.tenders)&&d.tenders.length)||d.report||d.rejected);
     if(rev&&rev===last){if(manual)note("أنت على آخر تحديث");return}
