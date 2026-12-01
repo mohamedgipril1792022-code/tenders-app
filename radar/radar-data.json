@@ -1,51 +1,39 @@
 {
- "rev": "2026-11-29T23:23:54+02:00",
- "tenders": [
-  {
-   "id": "eg-gcs-6-2026-2027",
-   "c": "eg",
-   "cat": "External Audit",
-   "t": "التعاقد مع مكتب مراجعة خارجى لأعداد تقرير محاسبى سنوى لمشروع المجمع التعليمى التكنولوجى بأسيوط",
-   "d": "2026-12-01",
-   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9",
-   "conf": "ok",
-   "src": "رادار المناقصات (البحث اليومي)",
-   "org": "صندوق تطوير التعليم",
-   "ref": "6/2026/2027"
+  "rev": "2026-12-01T08:05:30+02:00",
+  "tenders": [
+    {
+      "id": "tn-tuneps-20261100455",
+      "c": "tn",
+      "cat": "External Audit",
+      "t": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
+      "d": "2026-12-09",
+      "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
+      "conf": "ok",
+      "src": "رادار المناقصات (البحث اليومي)",
+      "org": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
+      "ref": "20261100455",
+      "fee": "0 (مجاني)",
+      "bond": "0 TND",
+      "how": "كراسة الشروط: https://www.tuneps.tn/portail/offres/details/139344/20261100455"
+    }
+  ],
+  "checks": {
+    "eg": "2026-12-01",
+    "tn": "2026-11-29"
   },
-  {
-   "id": "tn-tuneps-20261100455",
-   "c": "tn",
-   "cat": "External Audit",
-   "t": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
-   "d": "2026-12-09",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
-   "conf": "ok",
-   "src": "رادار المناقصات (البحث اليومي)",
-   "org": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
-   "ref": "20261100455",
-   "fee": "0 (مجاني)",
-   "bond": "0 TND",
-   "how": "كراسة الشروط: https://www.tuneps.tn/portail/offres/details/139344/20261100455"
-  }
- ],
- "checks": {
-  "eg": "2026-11-29",
-  "tn": "2026-11-29"
- },
- "report": {
-  "eg": {
-   "src": [
-    "رادار المناقصات"
-   ],
-   "note": ""
+  "report": {
+    "eg": {
+      "src": [
+        "رادار المناقصات"
+      ],
+      "note": "مفيش مناقصات تدقيق مفتوحة حالياً؛ المناقصة 6/2026/2027 (صندوق تطوير التعليم) انتهى موعدها 1 ديسمبر واتشالت من النتائج الرسمية"
+    },
+    "tn": {
+      "src": [
+        "رادار المناقصات"
+      ],
+      "note": ""
+    }
   },
-  "tn": {
-   "src": [
-    "رادار المناقصات"
-   ],
-   "note": ""
-  }
- },
- "rejected": []
+  "rejected": []
 }
