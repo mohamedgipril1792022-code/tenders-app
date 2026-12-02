@@ -366,7 +366,7 @@ function removeTender(o){o.del=1;stamp();render();note("تم النقل لسلة
 function blockTender(o){BLOCK.ids[tid(o)]=1;if(o.url)BLOCK.urls[o.url]=1;o.del=1;o.blk=1;stamp();render();note("اتستبعدت ومش هترجع في التحديثات ✓")}
 function restoreTender(o){o.del=0;if(o.blk){delete o.blk;delete BLOCK.ids[tid(o)];if(o.url)delete BLOCK.urls[o.url]}stamp();render();note("تم الاسترجاع ✓")}
 function relAr(ms){var m=Math.floor(ms/60000);if(m<1)return "دلوقتي";if(m<60)return "منذ "+arN(m)+(m<=10?" دقائق":" دقيقة");var h=Math.floor(m/60);if(h<24)return "منذ "+arN(h)+(h<=10?" ساعات":" ساعة");var d=Math.floor(h/24);return "منذ "+arN(d)+(d<=10?" أيام":" يوم")}
-function showUpd(){var e=document.getElementById("upd");if(!e)return;var f=null;try{f=localStorage.getItem("tr-feed-at")}catch(x){}var d=new Date(f||UPD||"");if(isNaN(d.getTime())){e.style.display="none";return}e.style.display="";e.textContent="آخر تحديث "+relAr(Date.now()-d.getTime())+" · "+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+"، "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});e.title=d.toISOString()}
+function showUpd(){var e=document.getElementById("upd");if(!e)return;var f=null,sw=null;try{f=localStorage.getItem("tr-feed-at");sw=localStorage.getItem("tr-feed-sweep")}catch(x){}var d=new Date(f||UPD||""),w=sw?new Date(sw):null,L=[];e.style.whiteSpace="pre-line";function ft(t){return relAr(Date.now()-t.getTime())+" · "+t.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+"، "+t.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}if(w&&!isNaN(w.getTime()))L.push("🛰 آخر لفة للرادار "+ft(w));if(!isNaN(d.getTime()))L.push("🗂 آخر تحديث في البيانات "+ft(d));if(!L.length){e.style.display="none";return}e.style.display="";e.textContent=L.join("\n");e.title=isNaN(d.getTime())?"":d.toISOString()}
 function filt(list,dir){
   var q=fq.trim().toLowerCase();
   return list.filter(function(o){
@@ -775,7 +775,7 @@ function convFeed(d){
     var c=cm[String(x.country||"").trim()]||(vC(x.country)?x.country:"");
     out.push({id:x.id,c:c,cat:x.category||"",t:x.title||"",org:x.entity||"",d:x.closing||"",url:x.url||"",ref:x.number||"",fee:x.fee||"",bond:x.deposit||""});
   });
-  var r={tenders:out};["rev","updated","updated_at"].forEach(function(k){if(d[k])r[k]=d[k]});
+  var r={tenders:out};["rev","updated","updated_at","last_sweep_at","radar_last_run","last_run_at"].forEach(function(k){if(d[k])r[k]=d[k]});
   return r;
 }
 function pullFeed(manual){
@@ -784,7 +784,7 @@ function pullFeed(manual){
   fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
     d=convFeed(d);
     var rev=String((d&&d.rev)||(d&&d.updated_at)||(d&&d.updated)||""),last=null;try{last=localStorage.getItem("tr-feed-rev")}catch(e){}
-    var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}showUpd();
+    var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}try{var sv=d&&(d.last_sweep_at||d.radar_last_run||d.last_run_at);if(sv&&!isNaN(new Date(sv).getTime()))localStorage.setItem("tr-feed-sweep",new Date(sv).toISOString())}catch(e){}showUpd();
     var has=d&&((Array.isArray(d.tenders)&&d.tenders.length)||d.report||d.rejected);
     if(rev&&rev===last){if(manual)note("أنت على آخر تحديث");return}
     if(has)importText(JSON.stringify(d));else if(manual)note("أنت على آخر تحديث");
