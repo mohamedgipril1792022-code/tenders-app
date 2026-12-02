@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مناقصاتي — الجديد</title>
 <style>
-:root{--bg:#0f1720;--panel:#17212c;--line:#263444;--tx:#e8eef5;--mut:#8ea0b3;--acc:#3aa0ff;--red:#ff4d4f;--amb:#f5a524;--ok:#2ecc8f}
+:root{color-scheme:dark;--bg:#0f1720;--panel:#17212c;--line:#263444;--tx:#e8eef5;--mut:#8ea0b3;--acc:#3aa0ff;--red:#ff4d4f;--amb:#f5a524;--ok:#2ecc8f;--chipbg:#223244;--deadbg:#1d2a38;--onacc:#05121f}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f5f8;--panel:#ffffff;--line:#d5dde6;--tx:#101c2b;--mut:#5a6878;--acc:#0b6bcb;--red:#c62828;--amb:#a86400;--ok:#16794a;--chipbg:#e3edf7;--deadbg:#eaf0f6;--onacc:#ffffff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
 header{padding:18px 16px 8px;max-width:980px;margin:auto}
@@ -17,7 +18,7 @@ h1{margin:0;font-size:24px}
 .bar{max-width:980px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar input[type=search]{flex:1;min-width:180px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit}
 .chip{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#05121f;font-weight:700}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
 .chip small{opacity:.75;margin-inline-start:4px}
 label.tg{color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
 main{max-width:980px;margin:auto;padding:8px 16px 60px;display:grid;gap:12px}
@@ -27,11 +28,12 @@ main{max-width:980px;margin:auto;padding:8px 16px 60px;display:grid;gap:12px}
 .card.ok{border-inline-start-color:var(--ok)}
 .card.closed{opacity:.55}
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
-.ctry{background:#223244;border-radius:8px;padding:2px 10px;font-size:13px;color:var(--acc);font-weight:700}
+.ctry{background:var(--chipbg);border-radius:8px;padding:2px 10px;font-size:13px;color:var(--acc);font-weight:700}
 .no{color:var(--mut);font-size:13px;direction:ltr;unicode-bidi:plaintext}
+.ttla{color:inherit;text-decoration:none}.ttla:hover{text-decoration:underline}
 .ttl{font-size:17px;font-weight:700;unicode-bidi:plaintext}
 .ent{color:var(--mut);font-size:14px;unicode-bidi:plaintext}
-.dead{text-align:center;min-width:130px;border-radius:12px;padding:6px 12px;background:#1d2a38}
+.dead{text-align:center;min-width:130px;border-radius:12px;padding:6px 12px;background:var(--deadbg)}
 .dead b{display:block;font-size:20px}
 .dead span{font-size:12px;color:var(--mut)}
 .card.red .dead{background:rgba(255,77,79,.15);color:var(--red)}
@@ -74,6 +76,8 @@ button.fl.done{background:transparent;color:var(--ok);border:1px solid var(--ok)
 body.emb h1{display:none}
 body.emb header{padding-top:8px}
 </style>
+<script>(function(){var r=document.documentElement;function g(){var t=null;try{t=localStorage.getItem('tr-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches)?'light':'dark';return t}
+function ap(){r.setAttribute('data-theme',g())}ap();window.addEventListener('storage',function(e){if(e.key==='tr-theme')ap()})})();</script>
 </head>
 <body>
 <script>if(window.top!==window)document.body.className="emb";</script>
@@ -150,11 +154,11 @@ function render(){
     const fee=[t.fee,t.deposit].filter(Boolean).map(esc).join(' · ');
     return '<article class="card '+cls(n)+(star?' star':'')+'" data-id="'+esc(id)+'"><div class="top"><div><button class="starb'+(star?' on':'')+'" data-star="'+esc(id)+'" aria-label="'+(star?'إلغاء المتابعة':'متابعة')+'" title="'+(star?'إلغاء المتابعة':'متابعة')+'">'+(star?'★':'☆')+'</button><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span></div>'
     +'<div class="dead"><b>'+esc(big)+'</b><span>'+esc(small)+' · يقفل '+fmt(t.closing)+'</span></div></div>'
-    +'<div class="ttl">'+esc(t.title)+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
+    +'<div class="ttl">'+(isUrl(t.tender_url||t.url)?'<a class="ttla" href="'+esc(t.tender_url||t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.title)+'</a>':esc(t.title))+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
     +'<div class="tl"><span class="cat">'+esc(catOf(t))+'</span><select class="st s-'+stk+'" data-sel="'+esc(id)+'" aria-label="حالة التقديم">'+STS.map(([k,nm])=>'<option value="'+k+'"'+(k===stk?' selected':'')+'>'+nm+'</option>').join('')+'</select></div>'
     +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
     +'<details class="docs" data-det="'+esc(id)+'"'+(OPEN.has(id)?' open':'')+'><summary>📋 المستندات المطلوبة ('+toAr(dn)+'/'+toAr(DOCS.length)+')</summary>'+DOCS.map(d=>'<label><input type="checkbox" data-doc="'+esc(id)+'" data-k="'+esc(d)+'"'+(dd[d]?' checked':'')+'> '+d+'</label>').join('')+'</details>'
-    +'<div class="acts">'+(isUrl(t.booklet_url)?'<a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>':'')+(isUrl(t.url)?'<a class="go" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">فتح الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button>'+(isFol(id)?'<button class="fl done" type="button" disabled>✓ في متابعتي</button>':'<button class="fl" type="button" data-fl="'+esc(id)+'">➕ تابِعها</button>')+'</div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+    +'<div class="acts">'+(isUrl(t.booklet_url)?'<a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>':'')+(isUrl(t.tender_url||t.url)?'<a class="go" href="'+esc(t.tender_url||t.url)+'" target="_blank" rel="noopener noreferrer">🔗 فتح المناقصة ↗</a>':'')+(isUrl(t.portal_url)&&t.portal_url!==(t.tender_url||t.url)?'<a class="bk" href="'+esc(t.portal_url)+'" target="_blank" rel="noopener noreferrer">الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button>'+(isFol(id)?'<button class="fl done" type="button" disabled>✓ في متابعتي</button>':'<button class="fl" type="button" data-fl="'+esc(id)+'">➕ تابِعها</button>')+'</div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
 }
 function wrap(ctx,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const tr=line?line+' '+w:w;if(ctx.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr});out.push(line)});return out}
 function wrapChars(ctx,text,maxW){const out=[];let line='';for(const ch of String(text)){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -202,7 +206,7 @@ function load(manual){
   const t0=Date.now();
   return fetch('tenders.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
     DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title&&(t.country==='مصر'||isUrl(t.booklet_url)));
-    UPD=j.updated_at||j.updated||null;SWEEP=j.last_sweep_at||j.radar_last_run||j.last_run_at||null;lastLoad=Date.now();showUpd();render();
+    UPD=j.updated_at||j.updated||null;SWEEP=j.checked_at||j.last_sweep_at||j.radar_last_run||j.last_run_at||null;lastLoad=Date.now();showUpd();render();
     return manual?'✓ اتحدّث':''
   }).catch(e=>{
     if(DATA.length){return '⚠ تعذّر التحديث — البيانات المعروضة هي آخر نسخة اتحمّلت'}
