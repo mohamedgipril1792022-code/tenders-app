@@ -94,15 +94,18 @@ const AR='٠١٢٣٤٥٦٧٨٩';
 const toAr=s=>String(s).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA=[],country='الكل';
-let UPD=null;
+let UPD=null,SWEEP=null;
 function plural(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10)?toAr(n)+' '+few:toAr(n)+' '+many}
 function ago(ms){const m=Math.floor(ms/6e4);if(m<1)return 'الآن';if(m<60)return 'منذ '+plural(m,'دقيقة','دقيقتين','دقائق','دقيقة');
   const h=Math.floor(m/60);if(h<24)return 'منذ '+plural(h,'ساعة','ساعتين','ساعات','ساعة');
   const d=Math.floor(h/24);return 'منذ '+plural(d,'يوم','يومين','أيام','يومًا')}
-function showUpd(){const el=$('#upd');if(!UPD){el.textContent='';return}
-  const t=new Date(UPD);if(isNaN(t)){el.textContent='';return}
-  const ms=Math.max(0,Date.now()-t.getTime());
-  el.textContent='آخر تحديث '+ago(ms)+(window.__offline?' (نسخة مضمّنة — مفيش اتصال)':'');el.title=t.toLocaleString('ar-EG')}
+function fmtT(t){return t.toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+'، '+t.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}
+function showUpd(){const el=$('#upd');el.style.whiteSpace='pre-line';const L=[];
+  const sw=SWEEP?new Date(SWEEP):null;
+  if(sw&&!isNaN(sw))L.push('🛰 آخر لفة للرادار: '+ago(Math.max(0,Date.now()-sw.getTime()))+' ('+fmtT(sw)+')');
+  const t=UPD?new Date(UPD):null;
+  if(t&&!isNaN(t))L.push('🗂 آخر تحديث في البيانات: '+ago(Math.max(0,Date.now()-t.getTime()))+' ('+fmtT(t)+')'+(window.__offline?' (نسخة مضمّنة — مفيش اتصال)':''));
+  el.textContent=L.join('\n');el.title=(t&&!isNaN(t)?t.toLocaleString('ar-EG'):'')}
 setInterval(showUpd,60000);
 
 function pd(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
@@ -199,7 +202,7 @@ function load(manual){
   const t0=Date.now();
   return fetch('tenders.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
     DATA=(Array.isArray(j)?j:j.tenders||[]).filter(t=>t&&t.title&&(t.country==='مصر'||isUrl(t.booklet_url)));
-    UPD=j.updated_at||j.updated||null;lastLoad=Date.now();showUpd();render();
+    UPD=j.updated_at||j.updated||null;SWEEP=j.last_sweep_at||j.radar_last_run||j.last_run_at||null;lastLoad=Date.now();showUpd();render();
     return manual?'✓ اتحدّث':''
   }).catch(e=>{
     if(DATA.length){return '⚠ تعذّر التحديث — البيانات المعروضة هي آخر نسخة اتحمّلت'}
