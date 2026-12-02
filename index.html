@@ -6,27 +6,33 @@
 <meta name="theme-color" content="#0b121a">
 <title>مناقصاتي</title>
 <style>
-:root{--bg:#0f1720;--panel:#17212c;--line:#263444;--tx:#e8eef5;--mut:#8ea0b3;--acc:#3aa0ff}
+:root{--bg:#0f1720;--panel:#17212c;--line:#263444;--tx:#e8eef5;--mut:#8ea0b3;--acc:#3aa0ff;--topbg:#0b121a;--onacc:#05121f}
+:root[data-theme="light"]{--bg:#f3f5f8;--panel:#fff;--line:#d5dde6;--tx:#101c2b;--mut:#5a6878;--acc:#0b6bcb;--topbg:#fff;--onacc:#fff}
+.top{position:relative}.thm{position:absolute;top:8px;inset-inline-end:12px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-.top{padding:8px 14px 0;background:#0b121a;border-bottom:1px solid var(--line)}
+.top{padding:8px 14px 0;background:var(--topbg);border-bottom:1px solid var(--line)}
 .top h1{margin:0;font-size:19px}
 .tabs{display:flex;gap:6px;margin-top:2px}
 .tab{flex:1;background:transparent;color:var(--mut);border:0;border-bottom:3px solid transparent;padding:9px 4px;font:inherit;font-weight:700;cursor:pointer}
 .tab.on{color:var(--acc);border-bottom-color:var(--acc)}
-.tab i{font-style:normal;background:var(--acc);color:#05121f;border-radius:999px;padding:0 8px;font-size:12px;margin-inline-start:6px}
+.tab i{font-style:normal;background:var(--acc);color:var(--onacc);border-radius:999px;padding:0 8px;font-size:12px;margin-inline-start:6px}
 .v{flex:1;min-height:0;position:relative}
 .v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1720}
 #v2{display:none}
 </style>
 </head>
 <body>
-<div class="top"><h1>📑 مناقصاتي</h1>
+<div class="top"><h1>📑 مناقصاتي</h1><button class="thm" id="thm" type="button"></button>
  <div class="tabs"><button class="tab on" id="t1" type="button">🆕 الجديد</button><button class="tab" id="t2" type="button">📌 متابعتي<i id="cnt2">٠</i></button></div></div>
 <div class="v" id="v1"><iframe id="f1" title="الجديد"></iframe></div>
 <div class="v" id="v2"><iframe id="f2" title="متابعتي"></iframe></div>
 <script>
+(function(){var r=document.documentElement,b=null,t;function g(){var x=null;try{x=localStorage.getItem('tr-theme')}catch(e){}if(x!=='dark'&&x!=='light')x=(window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches)?'light':'dark';return x}
+function ap(){t=g();r.setAttribute('data-theme',t);b=b||document.getElementById('thm');if(b)b.textContent=t==='dark'?'☀ فاتح':'☾ داكن';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b121a':'#ffffff'}
+window.addEventListener('DOMContentLoaded',function(){b=document.getElementById('thm');b.onclick=function(){t=t==='dark'?'light':'dark';try{localStorage.setItem('tr-theme',t)}catch(e){}ap();['f1','f2'].forEach(function(i){try{var d=document.getElementById(i).contentDocument.documentElement;d.setAttribute('data-theme',t)}catch(e){}})};ap()});
+window.addEventListener('storage',function(e){if(e.key==='tr-theme')ap()});ap()})();
 const $=s=>document.querySelector(s),AR='٠١٢٣٤٥٦٧٨٩',toAr=s=>String(s).replace(/\d/g,d=>AR[d]);
 const PG=window.__PAGES||null;
 function setPage(fr,name){if(PG)fr.srcdoc=PG[name];else fr.src=name+'.html?'+Date.now()}
