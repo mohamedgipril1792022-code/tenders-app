@@ -1,6 +1,19 @@
 {
-  "rev": "2026-12-01T08:05:30+02:00",
+  "rev": "2026-12-02T03:40:00+02:00",
   "tenders": [
+    {
+      "id": "ye-scss-external-audit-2026",
+      "c": "ye",
+      "cat": "External Audit",
+      "t": "Bid Invitation: External Audit Services - Mobilizing Local Actors for Transformative Peace in Yemen (2026-05-01 to 2030-04-30)",
+      "d": "2026-12-05",
+      "url": "https://sanaacenter.org/jobs/external-audit-services",
+      "conf": "ok",
+      "src": "رادار المناقصات (Sana'a Center + Yemen HR)",
+      "org": "Sana'a Center for Strategic Studies (SCSS)",
+      "fee": "0 (مجاني)",
+      "how": "كراسة الشروط (بروتوكول المراجعة): https://sanaacenter.org/wp-content/uploads/2026/11/Audit_Protocol_MFA_Version_COPRO_25002A_2026.pdf — التقديم بالإيميل لـ jobs@sanaacenter.org، آخر موعد 5 ديسمبر 2026 3:00 م بتوقيت اليمن"
+    },
     {
       "id": "tn-tuneps-20261100455",
       "c": "tn",
@@ -19,7 +32,8 @@
   ],
   "checks": {
     "eg": "2026-12-02",
-    "tn": "2026-11-29"
+    "tn": "2026-11-29",
+    "ye": "2026-12-02"
   },
   "report": {
     "eg": {
@@ -33,9 +47,15 @@
         "رادار المناقصات"
       ],
       "note": ""
+    },
+    "ye": {
+      "src": [
+        "sanaacenter.org/jobs"
+      ],
+      "note": "اتضافت بعد ما فاتت المسح الأول (المصدر كان مش مغطّى)"
     }
   },
   "rejected": [],
-  "checked_at": "2026-12-02T03:22:14+02:00",
-  "last_sweep_at": "2026-12-02T03:22:14+02:00"
+  "checked_at": "2026-12-02T03:40:00+02:00",
+  "last_sweep_at": "2026-12-02T03:40:00+02:00"
 }
