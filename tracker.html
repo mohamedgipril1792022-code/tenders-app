@@ -125,7 +125,6 @@ button.cd{cursor:pointer;background:var(--soft);border-color:var(--accent2);font
 
 .hero{display:none!important}
 .main{margin-top:0!important;padding-top:12px!important}
-:root,:root[data-theme="dark"],:root[data-theme="light"]{color-scheme:dark;--bg:#0f1720;--surface:#17212c;--ink:#e8eef5;--muted:#8ea0b3;--line:#263444;--accent:#3aa0ff;--accent2:#3aa0ff;--on:#05121f;--soft:#1d2a38;--warn:#ff8a8c;--warnbg:#3a1d1f;--ok:#2ecc8f;--okbg:#15362a;--hd1:#0f1720;--hd2:#0f1720;--sh:none}
 body{background:#0f1720!important;background-image:none!important}
 </style>
 </head>
@@ -753,7 +752,7 @@ document.getElementById("today").textContent=new Date().toLocaleDateString("ar-E
 (function(){var b=document.getElementById("theme"),r=document.documentElement,t=null;try{t=localStorage.getItem("tr-theme")}catch(e){}
 if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light";
 function ap(){r.setAttribute("data-theme",t);b.textContent=t==="dark"?"☀ فاتح":"☾ داكن";b.setAttribute("aria-pressed",String(t==="dark"))}
-t="dark";b.onclick=function(){t=t==="dark"?"light":"dark";ap();try{localStorage.setItem("tr-theme",t)}catch(e){}};ap()})();
+b.onclick=function(){t=t==="dark"?"light":"dark";ap();try{localStorage.setItem("tr-theme",t)}catch(e){}};ap();window.addEventListener("storage",function(e){if(e.key==="tr-theme"&&(e.newValue==="dark"||e.newValue==="light")){t=e.newValue;ap()}})})();
 try{var h=location.hash.replace("#","");if(TABS.some(function(x){return x.id===h}))cur=h}catch(e){}
 
 var VERS=[[1,"2026-11-15","النسخة الأولى"],[2,"2026-11-16","التقييم، المستندات، التقويم، الإحصائيات، التعديل، المهام"],[3,"2026-11-17","تقرير بعد كل تحديث، تبويب تحت المراجعة"],[4,"2026-11-29","حذف مناقصات ومواقع الاشتراك المدفوع (Global Tenders وغيرها)"],[5,"2026-11-29","تطبيق أندرويد، زر تحديث، وتحديثات تلقائية من الرادار"]];
@@ -775,7 +774,7 @@ function convFeed(d){
     var c=cm[String(x.country||"").trim()]||(vC(x.country)?x.country:"");
     out.push({id:x.id,c:c,cat:x.category||"",t:x.title||"",org:x.entity||"",d:x.closing||"",url:x.url||"",ref:x.number||"",fee:x.fee||"",bond:x.deposit||""});
   });
-  var r={tenders:out};["rev","updated","updated_at","last_sweep_at","radar_last_run","last_run_at"].forEach(function(k){if(d[k])r[k]=d[k]});
+  var r={tenders:out};["rev","updated","updated_at","checked_at","last_sweep_at","radar_last_run","last_run_at"].forEach(function(k){if(d[k])r[k]=d[k]});
   return r;
 }
 function pullFeed(manual){
@@ -784,7 +783,7 @@ function pullFeed(manual){
   fetch(FEED+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
     d=convFeed(d);
     var rev=String((d&&d.rev)||(d&&d.updated_at)||(d&&d.updated)||""),last=null;try{last=localStorage.getItem("tr-feed-rev")}catch(e){}
-    var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}try{var sv=d&&(d.last_sweep_at||d.radar_last_run||d.last_run_at);if(sv&&!isNaN(new Date(sv).getTime()))localStorage.setItem("tr-feed-sweep",new Date(sv).toISOString())}catch(e){}showUpd();
+    var rt=new Date(rev),have=null;try{have=localStorage.getItem("tr-feed-at")}catch(e){}try{if(rev&&(rev!==last||!have))localStorage.setItem("tr-feed-at",(!isNaN(rt.getTime())?rt:new Date()).toISOString())}catch(e){}try{var sv=d&&(d.checked_at||d.last_sweep_at||d.radar_last_run||d.last_run_at);if(sv&&!isNaN(new Date(sv).getTime()))localStorage.setItem("tr-feed-sweep",new Date(sv).toISOString())}catch(e){}showUpd();
     var has=d&&((Array.isArray(d.tenders)&&d.tenders.length)||d.report||d.rejected);
     if(rev&&rev===last){if(manual)note("أنت على آخر تحديث");return}
     if(has)importText(JSON.stringify(d));else if(manual)note("أنت على آخر تحديث");
