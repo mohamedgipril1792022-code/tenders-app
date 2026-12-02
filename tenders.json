@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-02",
-  "updated_at": "2026-12-02T15:23:15+02:00",
+  "updated_at": "2026-12-02T23:38:02+02:00",
   "tenders": [
     {
       "id": "ye-scss-external-audit-2026",
@@ -85,8 +85,22 @@
       "url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035",
       "category": "Feasibility Study",
       "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
+    },
+    {
+      "id": "tn-tuneps-20261100071",
+      "country": "تونس",
+      "number": "20261100071",
+      "title": "Tenue et assistance des travaux comptables et élaboration des états financiers pour les exercices 2019-2026",
+      "entity": "Centre Culturel International de Hammamet (Maison de la Méditerranée pour la Culture)",
+      "published": "2026-11-03",
+      "closing": "2026-12-04",
+      "fee": "0 (مجاني)",
+      "deposit": "0 TND",
+      "url": "https://www.tuneps.tn/portail/offres/details/139072/20261100071",
+      "category": "Bookkeeping",
+      "booklet_url": "https://www.tuneps.tn/portail/offres/details/139072/20261100071"
     }
   ],
-  "checked_at": "2026-12-02T22:58:11+02:00",
-  "last_sweep_at": "2026-12-02T22:58:11+02:00"
+  "checked_at": "2026-12-02T23:38:02+02:00",
+  "last_sweep_at": "2026-12-02T23:38:02+02:00"
 }
