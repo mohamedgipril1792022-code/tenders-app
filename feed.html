@@ -124,7 +124,7 @@ function shareBtns(t){const u=isUrl(t.url)?t.url:'https://mohamedgipril1792022-c
   const wa='https://wa.me/?text='+encodeURIComponent(shareText(t,true));
   const tg='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(shareText(t,false));
   return '<a class="sh wa" href="'+esc(wa)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على واتساب">واتساب</a><a class="sh tg" href="'+esc(tg)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تليجرام">تليجرام</a>'}
-const CATS=['مالي','ضريبي','أنظمة','أخرى'];
+const CATS=['Tax','Feasibility Study','Bookkeeping','Back Office','Internal Audit','Due Diligence','External Audit','Financial Advisory','Other'];
 const STS=[['new','جديدة'],['study','قيد الدراسة'],['apply','هقدم'],['done','قدمت']];
 const DOCS=['كراسة الشروط','التأمين الابتدائي','السجل التجاري','البطاقة الضريبية','العرض الفني','العرض المالي'];
 const SK='mnq-v1';
@@ -133,7 +133,7 @@ try{const x=JSON.parse(localStorage.getItem(SK)||'{}');ST=Object.assign(ST,x)}ca
 function saveST(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
 let catF='الكل',stF='الكل';const OPEN=new Set();
 const tid=t=>String(t.id||((t.number||'')+'|'+t.title));
-const catOf=t=>CATS.includes(t.category)?t.category:'أخرى';
+const catOf=t=>trCat(t);
 const stOf=t=>ST.status[tid(t)]||'new';
 const stName=k=>(STS.find(x=>x[0]===k)||STS[0])[1];
 function render(){
@@ -221,7 +221,7 @@ function load(manual){
 const TRK='tr-data-v1',CID={'مصر':'eg','قطر':'qa','السعودية':'sa','الأردن':'jo','البحرين':'bh','تونس':'tn','اليمن':'ye','العراق':'iq'};
 function trData(){let d=null;try{d=JSON.parse(localStorage.getItem(TRK)||'null')}catch(e){}return d&&Array.isArray(d.open)?d:null}
 function isFol(id){const d=trData();return !!(d&&d.open.some(o=>o&&o.id===id&&!o.del))}
-function trCat(t){const ti=t.title||'';if(/internal audit|مراجعة داخلية/i.test(ti))return 'Internal Audit';if(/audit|مراجع/i.test(ti))return 'External Audit';if(/due diligence|نافي/i.test(ti))return 'Due Diligence';if(/feasib|جدوى/i.test(ti))return 'Feasibility Study';return({'ضريبي':'Tax','مالي':'Financial Advisory'})[t.category]||'Other'}
+function trCat(t){const ti=t.title||'';if(CATS.includes(t.category))return t.category;if(/internal audit|مراجعة داخلية/i.test(ti))return 'Internal Audit';if(/due diligence|فحص نافي|العناية الواجبة/i.test(ti))return 'Due Diligence';if(/feasib|جدوى/i.test(ti))return 'Feasibility Study';if(/bookkeeping|مسك دفاتر|مسك الدفاتر/i.test(ti))return 'Bookkeeping';if(/back.?office|مكتب خلفي/i.test(ti))return 'Back Office';if(/advisory|consult|استشار/i.test(ti))return 'Financial Advisory';if(/tax|ضريب|ضرائب|fiscal/i.test(ti))return 'Tax';if(/audit|مراجع|تدقيق/i.test(ti))return 'External Audit';return({'ضريبي':'Tax','مالي':'Financial Advisory'})[t.category]||'Other'}
 function follow(id){const t=DATA.find(x=>tid(x)===id);if(!t)return;let d=trData();
   if(!d){d={open:[],track:{},upd:null,vault:[],last:null,reports:[],block:{ids:{},urls:{}}}}
   const ex=d.open.find(o=>o&&o.id===id);
