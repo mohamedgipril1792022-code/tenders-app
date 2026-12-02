@@ -1,5 +1,5 @@
 {
-  "rev": "2026-12-02T03:37:54+02:00",
+  "rev": "2026-12-02T04:03:59+02:00",
   "tenders": [
     {
       "id": "ye-scss-external-audit-2026",
@@ -104,7 +104,28 @@
       "note": "3 مناقصات مراجعة خارجية لمنظمات في أربيل"
     }
   },
-  "rejected": [],
-  "checked_at": "2026-12-02T03:37:54+02:00",
-  "last_sweep_at": "2026-12-02T03:37:54+02:00"
+  "rejected": [
+    {
+      "id": "iq-moc-hawizeh-audit-2026",
+      "t": "Providing Independent Audit Services for the Hawizeh Project for the Years 2026-2028",
+      "org": "Maysan Oil Company (شركة نفط ميسان)",
+      "c": "iq",
+      "cat": "External Audit",
+      "d": "2026-12-17",
+      "url": "https://www.tenderspedia.com/details/providing-independent-audit-services-hawizeh-153248316/",
+      "reason": "مستبعد حسب القاعدة: كراسة الشروط مش متاحة مجاناً - التفاصيل والوثائق محتاجة تسجيل دخول في مواقع التجميع (tenderspedia/iraqrfp) والإعلان الأصلي مش متاح بدون اشتراك"
+    },
+    {
+      "id": "iq-boc-prj-26-2362-d",
+      "t": "BOC Audit Consultant Services - نطاق خدمات الاستشاري التدقيقي لشركة نفط البصرة",
+      "org": "Basra Oil Company (شركة نفط البصرة) - المشتريات الخارجية",
+      "c": "iq",
+      "cat": "Financial Advisory",
+      "d": "2026-12-15",
+      "url": "https://freetender.net/tender/boc-audit-consultant-services-iq-92cb1e0e-6f47-4d44-bd87-e84da006e8e3",
+      "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
+    }
+  ],
+  "checked_at": "2026-12-02T04:03:59+02:00",
+  "last_sweep_at": "2026-12-02T04:03:59+02:00"
 }
