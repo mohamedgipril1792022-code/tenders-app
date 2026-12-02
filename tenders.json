@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-02",
-  "updated_at": "2026-12-02T03:37:54+02:00",
+  "updated_at": "2026-12-02T15:23:15+02:00",
   "tenders": [
     {
       "id": "ye-scss-external-audit-2026",
@@ -71,8 +71,22 @@
       "url": "https://www.ngosjobs-bids.com/index.php/bids/6215-njb6215-whh-external-audit-conducting-final-partner-audit",
       "category": "External Audit",
       "booklet_url": "https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/45ecf221927d5abd0d5857784ed27ba9/9ec9c379f027cf203af8b653358f3f04"
+    },
+    {
+      "id": "tn-tuneps-20261200035",
+      "country": "تونس",
+      "number": "20261200035",
+      "title": "L'élaboration de l'étude de faisabilité d'un projet d'aménagement urbain de 127 Hectares dans la zone du Lac Sud de Tunis",
+      "entity": "Société des Etudes et de Promotion de Tunis Sud",
+      "published": "2026-12-01",
+      "closing": "2027-01-05",
+      "fee": "0 (مجاني)",
+      "deposit": "0 (تعهد شخصي وتضامني)",
+      "url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035",
+      "category": "Feasibility Study",
+      "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
     }
   ],
-  "checked_at": "2026-12-02T14:46:34+02:00",
-  "last_sweep_at": "2026-12-02T14:46:34+02:00"
+  "checked_at": "2026-12-02T15:23:15+02:00",
+  "last_sweep_at": "2026-12-02T15:23:15+02:00"
 }
