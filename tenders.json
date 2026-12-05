@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-04",
-  "updated_at": "2026-12-04T12:17:14+02:00",
+  "updated": "2026-12-05",
+  "updated_at": "2026-12-05T14:22:38+02:00",
   "tenders": [
-    {
-      "id": "ye-scss-external-audit-2026",
-      "country": "اليمن",
-      "number": "",
-      "title": "Bid Invitation: External Audit Services - Mobilizing Local Actors for Transformative Peace in Yemen (2026-05-01 to 2030-04-30)",
-      "entity": "Sana'a Center for Strategic Studies (SCSS)",
-      "published": "2026-11-25",
-      "closing": "2026-12-05",
-      "fee": "0 (مجاني)",
-      "deposit": "",
-      "url": "https://sanaacenter.org/jobs/external-audit-services",
-      "category": "External Audit",
-      "booklet_url": "https://sanaacenter.org/wp-content/uploads/2026/11/Audit_Protocol_MFA_Version_COPRO_25002A_2026.pdf"
-    },
     {
       "id": "tn-tuneps-20261100455",
       "country": "تونس",
@@ -87,6 +73,6 @@
       "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
     }
   ],
-  "checked_at": "2026-12-05T13:51:55+02:00",
-  "last_sweep_at": "2026-12-05T13:51:55+02:00"
+  "checked_at": "2026-12-05T14:22:38+02:00",
+  "last_sweep_at": "2026-12-05T14:22:38+02:00"
 }
