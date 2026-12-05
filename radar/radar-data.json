@@ -1,5 +1,5 @@
 {
-  "rev": "2026-12-05T09:18:19+02:00",
+  "rev": "2026-12-05T11:21:34+02:00",
   "tenders": [
     {
       "id": "ye-scss-external-audit-2026",
@@ -121,6 +121,26 @@
   },
   "rejected": [
     {
+      "id": "jo-tenderjo-1431955",
+      "t": "Audit of the buyer Company Accounts (تدقيق حسابات الشركة المشترية)",
+      "org": "جهة أردنية معلنة (غير ظاهرة بدون حساب)",
+      "c": "jo",
+      "cat": "External Audit",
+      "d": "2026-12-09",
+      "url": "https://www.tenderjo.com/tender/1431955/audit-of-the-buyer-company-accounts?lang=en",
+      "reason": "مستبعد حسب القاعدة: تفاصيل العطاء والوثائق والجهة محتاجة حساب على TenderJO (اشتراك)"
+    },
+    {
+      "id": "jo-tenderjo-1427386",
+      "t": "Purchase of external audit services for the university and the funds department",
+      "org": "جامعة أردنية (غير ظاهرة بدون حساب)",
+      "c": "jo",
+      "cat": "External Audit",
+      "d": "2026-11-26",
+      "url": "https://www.tenderjo.com/tender/1427386/purchase-of-external-audit-services-for-the-university-and-the-funds-department?lang=en",
+      "reason": "مستبعد حسب القاعدة: تفاصيل ووثائق محتاجة حساب TenderJO؛ وكمان آخر موعد 26/11/2026 فات"
+    },
+    {
       "id": "bh-tenderbh-1450750",
       "t": "Providing Audit and Review Services to the announcing entity 2027-2028 (تقديم خدمات التدقيق والمراجعة للجهة المعلنة)",
       "org": "جهة بحرينية معلنة (غير ظاهرة بدون حساب)",
@@ -171,6 +191,6 @@
       "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
     }
   ],
-  "checked_at": "2026-12-05T10:47:45+02:00",
-  "last_sweep_at": "2026-12-05T10:47:45+02:00"
+  "checked_at": "2026-12-05T11:21:34+02:00",
+  "last_sweep_at": "2026-12-05T11:21:34+02:00"
 }
