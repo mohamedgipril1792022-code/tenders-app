@@ -1,19 +1,6 @@
 {
-  "rev": "2026-12-05T11:21:34+02:00",
+  "rev": "2026-12-05T14:22:38+02:00",
   "tenders": [
-    {
-      "id": "ye-scss-external-audit-2026",
-      "c": "ye",
-      "cat": "External Audit",
-      "t": "Bid Invitation: External Audit Services - Mobilizing Local Actors for Transformative Peace in Yemen (2026-05-01 to 2030-04-30)",
-      "d": "2026-12-05",
-      "url": "https://sanaacenter.org/jobs/external-audit-services",
-      "conf": "ok",
-      "src": "رادار المناقصات (Sana'a Center + Yemen HR)",
-      "org": "Sana'a Center for Strategic Studies (SCSS)",
-      "fee": "0 (مجاني)",
-      "how": "كراسة الشروط (بروتوكول المراجعة): https://sanaacenter.org/wp-content/uploads/2026/11/Audit_Protocol_MFA_Version_COPRO_25002A_2026.pdf — التقديم بالإيميل لـ jobs@sanaacenter.org، آخر موعد 5 ديسمبر 2026 3:00 م بتوقيت اليمن"
-    },
     {
       "id": "tn-tuneps-20261100455",
       "c": "tn",
@@ -191,6 +178,6 @@
       "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
     }
   ],
-  "checked_at": "2026-12-05T13:51:55+02:00",
-  "last_sweep_at": "2026-12-05T13:51:55+02:00"
+  "checked_at": "2026-12-05T14:22:38+02:00",
+  "last_sweep_at": "2026-12-05T14:22:38+02:00"
 }
