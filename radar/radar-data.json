@@ -1,5 +1,5 @@
 {
-  "rev": "2026-12-04T12:17:14+02:00",
+  "rev": "2026-12-05T09:18:19+02:00",
   "tenders": [
     {
       "id": "ye-scss-external-audit-2026",
@@ -121,6 +121,36 @@
   },
   "rejected": [
     {
+      "id": "bh-tenderbh-1450750",
+      "t": "Providing Audit and Review Services to the announcing entity 2027-2028 (تقديم خدمات التدقيق والمراجعة للجهة المعلنة)",
+      "org": "جهة بحرينية معلنة (غير ظاهرة بدون حساب)",
+      "c": "bh",
+      "cat": "External Audit",
+      "d": "2026-12-20",
+      "url": "https://www.tenderbh.com/tender/1450750/providing-audit-and-review-services-to-the-buyer-2027-2028",
+      "reason": "مستبعد حسب القاعدة: الجهة والتفاصيل والوثائق محتاجة تسجيل دخول على tenderbh.com"
+    },
+    {
+      "id": "eg-hafiz-7013",
+      "t": "Recruitment of an external auditor for the 2025, 2026 and 2027 financial years",
+      "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
+      "c": "eg",
+      "cat": "External Audit",
+      "d": "",
+      "url": "https://privatesector.moic.gov.eg/en/tenders/7013",
+      "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
+    },
+    {
+      "id": "eg-hafiz-5369",
+      "t": "Recruitment of an external auditor for the accounting and financial audit of FY2025-2027 of the Human Capital Project (HCP)",
+      "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
+      "c": "eg",
+      "cat": "External Audit",
+      "d": "",
+      "url": "https://privatesector.moic.gov.eg/en/tenders/5369",
+      "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
+    },
+    {
       "id": "iq-moc-hawizeh-audit-2026",
       "t": "Providing Independent Audit Services for the Hawizeh Project for the Years 2026-2028",
       "org": "Maysan Oil Company (شركة نفط ميسان)",
@@ -141,6 +171,6 @@
       "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
     }
   ],
-  "checked_at": "2026-12-05T08:44:52+02:00",
-  "last_sweep_at": "2026-12-05T08:44:52+02:00"
+  "checked_at": "2026-12-05T09:18:19+02:00",
+  "last_sweep_at": "2026-12-05T09:18:19+02:00"
 }
