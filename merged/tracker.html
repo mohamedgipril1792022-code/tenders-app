@@ -360,9 +360,10 @@ function calUrl(o,before){var s=ymd(o.d,-before),e=ymd(o.d,-before+1);var title=
 function saveTrack(id,p){
   var t=Object.assign({},TRACK[id]||{},p);t.u=todayIso();TRACK[id]=t;saveLocal();note("تم الحفظ ✓");
 }
-function removeTender(o){o.del=1;stamp();render();note("تم النقل لسلة الحذف ✓")}
+function saveRemoved(){try{localStorage.setItem("tr-removed",JSON.stringify(REMOVED))}catch(e){}}
+function removeTender(o){var k=tid(o);REMOVED[k]=todayIso();o.del=1;saveRemoved();stamp();render();note("تم النقل لسلة الحذف ✓ — تقدر ترجّعها من تبويب سلة الحذف")}
 function blockTender(o){BLOCK.ids[tid(o)]=1;if(o.url)BLOCK.urls[o.url]=1;o.del=1;o.blk=1;stamp();render();note("اتستبعدت ومش هترجع في التحديثات ✓")}
-function restoreTender(o){o.del=0;if(o.blk){delete o.blk;delete BLOCK.ids[tid(o)];if(o.url)delete BLOCK.urls[o.url]}stamp();render();note("تم الاسترجاع ✓")}
+function restoreTender(o){var k=tid(o);if(REMOVED[k]){delete REMOVED[k];saveRemoved()}o.del=0;if(o.blk){delete o.blk;delete BLOCK.ids[tid(o)];if(o.url)delete BLOCK.urls[o.url]}stamp();render();note("تم الاسترجاع ✓")}
 function relAr(ms){var m=Math.floor(ms/60000);if(m<1)return "دلوقتي";if(m<60)return "منذ "+arN(m)+(m<=10?" دقائق":" دقيقة");var h=Math.floor(m/60);if(h<24)return "منذ "+arN(h)+(h<=10?" ساعات":" ساعة");var d=Math.floor(h/24);return "منذ "+arN(d)+(d<=10?" أيام":" يوم")}
 function showUpd(){var e=document.getElementById("upd");if(!e)return;var f=null;try{f=localStorage.getItem("mg-feed-at")}catch(x){}var d=new Date(f||UPD||"");if(isNaN(d.getTime())){e.style.display="none";return}e.style.display="";e.textContent="آخر تحديث "+relAr(Date.now()-d.getTime())+" · "+d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})+"، "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"});e.title=d.toISOString()}
 function filt(list,dir){
