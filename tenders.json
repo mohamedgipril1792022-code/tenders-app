@@ -1,7 +1,21 @@
 {
  "updated": "2026-12-06",
- "updated_at": "2026-12-06T15:00:41+02:00",
+ "updated_at": "2026-12-06T15:15:52+02:00",
  "tenders": [
+  {
+   "id": "eg-nasser-bank-audit-2026",
+   "country": "مصر",
+   "number": "27",
+   "title": "التعاقد مع أحد مراقبي الحسابات لمراجعة القوائم المالية للبنك والتعاقد مع مستشار مالي لتطبيق معيار 47",
+   "entity": "الهيئة العامة لبنك ناصر الاجتماعي",
+   "published": "2026-12-06",
+   "closing": "2026-12-17",
+   "fee": "غير محدد",
+   "deposit": "غير محدد",
+   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D9%89%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA",
+   "category": "External Audit",
+   "booklet_url": null
+  },
   {
    "id": "eg-agri-ext-audit-2026-28",
    "country": "مصر",
@@ -87,6 +101,6 @@
    "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
   }
  ],
- "checked_at": "2026-12-06T15:00:41+02:00",
- "last_sweep_at": "2026-12-06T15:00:41+02:00"
+ "checked_at": "2026-12-06T15:15:52+02:00",
+ "last_sweep_at": "2026-12-06T15:15:52+02:00"
 }
