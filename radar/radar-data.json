@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-06T15:15:52+02:00",
+ "rev": "2026-12-07T12:25:09+02:00",
  "tenders": [
   {
    "id": "eg-nasser-bank-audit-2026",
@@ -73,20 +73,6 @@
    "ref": "FY2025 External Audit",
    "fee": "0 (مجاني)",
    "how": "كراسة الشروط/TOR: https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/67d8855441b2b449c0329bf9b5e49306/00a32e91c16e5222669df4b59eadffaa"
-  },
-  {
-   "id": "iq-whh-irq-spr-1086-010",
-   "c": "iq",
-   "cat": "External Audit",
-   "t": "WHH - External Audit - Conducting Final Partner Audit (Auditing of Project Expenditures, IRQ 1086-23)",
-   "d": "2026-12-07",
-   "url": "https://www.ngosjobs-bids.com/index.php/bids/6215-njb6215-whh-external-audit-conducting-final-partner-audit",
-   "conf": "ok",
-   "src": "رادار المناقصات (NGOs Jobs and Tenders)",
-   "org": "Welthungerhilfe (WHH)",
-   "ref": "IRQ - SPR - 1086 - 010",
-   "fee": "0 (مجاني)",
-   "how": "كراسة الشروط/TOR: https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/45ecf221927d5abd0d5857784ed27ba9/9ec9c379f027cf203af8b653358f3f04"
   },
   {
    "id": "tn-tuneps-20261200035",
@@ -209,6 +195,6 @@
    "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
   }
  ],
- "checked_at": "2026-12-07T11:54:28+02:00",
- "last_sweep_at": "2026-12-07T11:54:28+02:00"
+ "checked_at": "2026-12-07T12:25:09+02:00",
+ "last_sweep_at": "2026-12-07T12:25:09+02:00"
 }
