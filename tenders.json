@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "updated_at": "2026-12-06T15:15:52+02:00",
+ "updated": "2026-12-07",
+ "updated_at": "2026-12-07T12:25:09+02:00",
  "tenders": [
   {
    "id": "eg-nasser-bank-audit-2026",
@@ -73,20 +73,6 @@
    "booklet_url": "https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/67d8855441b2b449c0329bf9b5e49306/00a32e91c16e5222669df4b59eadffaa"
   },
   {
-   "id": "iq-whh-irq-spr-1086-010",
-   "country": "العراق",
-   "number": "IRQ - SPR - 1086 - 010",
-   "title": "WHH - External Audit - Conducting Final Partner Audit (Auditing of Project Expenditures, IRQ 1086-23)",
-   "entity": "Welthungerhilfe (WHH)",
-   "published": "2026-11-27",
-   "closing": "2026-12-07",
-   "fee": "0 (مجاني)",
-   "deposit": "",
-   "url": "https://www.ngosjobs-bids.com/index.php/bids/6215-njb6215-whh-external-audit-conducting-final-partner-audit",
-   "category": "External Audit",
-   "booklet_url": "https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/45ecf221927d5abd0d5857784ed27ba9/9ec9c379f027cf203af8b653358f3f04"
-  },
-  {
    "id": "tn-tuneps-20261200035",
    "country": "تونس",
    "number": "20261200035",
@@ -101,6 +87,6 @@
    "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
   }
  ],
- "checked_at": "2026-12-07T11:54:28+02:00",
- "last_sweep_at": "2026-12-07T11:54:28+02:00"
+ "checked_at": "2026-12-07T12:25:09+02:00",
+ "last_sweep_at": "2026-12-07T12:25:09+02:00"
 }
