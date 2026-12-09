@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07",
- "updated_at": "2026-12-07T12:25:09+02:00",
+ "updated": "2026-12-09T10:12:13+02:00",
+ "updated_at": "2026-12-09T10:12:13+02:00",
  "tenders": [
   {
    "id": "eg-nasser-bank-audit-2026",
@@ -29,20 +29,6 @@
    "url": "https://egtenders.com/tender/1451945",
    "category": "External Audit",
    "booklet_url": null
-  },
-  {
-   "id": "tn-tuneps-20261100455",
-   "country": "تونس",
-   "number": "20261100455",
-   "title": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
-   "entity": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
-   "published": "2026-11-06",
-   "closing": "2026-12-09",
-   "fee": "0 (مجاني)",
-   "deposit": "0 TND",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
-   "category": "External Audit",
-   "booklet_url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455"
   },
   {
    "id": "iq-irw-it2026017",
@@ -87,6 +73,6 @@
    "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
   }
  ],
- "checked_at": "2026-12-09T09:38:27+02:00",
- "last_sweep_at": "2026-12-09T09:38:27+02:00"
+ "checked_at": "2026-12-09T10:12:13+02:00",
+ "last_sweep_at": "2026-12-09T10:12:13+02:00"
 }
