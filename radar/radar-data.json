@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-07T12:25:09+02:00",
+ "rev": "2026-12-09T10:12:13+02:00",
  "tenders": [
   {
    "id": "eg-nasser-bank-audit-2026",
@@ -30,21 +30,6 @@
    "fee": "غير محدد",
    "bond": "غير محدد",
    "how": "الوثائق والنماذج: starifad@gmail.com أو واتساب 01019900348 أو مقر المشروع بالعامرية. اختيار QCBS. آخر موعد ٢٠/١٢/٢٠٢٦ ١٢:٠٠ القاهرة، مؤكد من إعلان الأهرام الأصلي."
-  },
-  {
-   "id": "tn-tuneps-20261100455",
-   "c": "tn",
-   "cat": "External Audit",
-   "t": "RECRUTEMENT D'UN AUDITEUR INDEPENDANT POUR LA PREPARATION DE L'AUDIT ANNUEL DE CONFORMITE ET DE PERFORMANCE ENVIRONNEMENTALE ET SOCIALE (EXERCICE 2026-2027-2028)",
-   "d": "2026-12-09",
-   "url": "https://www.tuneps.tn/portail/offres/details/139344/20261100455",
-   "conf": "ok",
-   "src": "رادار المناقصات (البحث اليومي)",
-   "org": "Ministère de l'Equipement, de l'Habitat et de l'Aménagement du Territoire",
-   "ref": "20261100455",
-   "fee": "0 (مجاني)",
-   "bond": "0 TND",
-   "how": "كراسة الشروط: https://www.tuneps.tn/portail/offres/details/139344/20261100455"
   },
   {
    "id": "iq-irw-it2026017",
@@ -195,6 +180,6 @@
    "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
   }
  ],
- "checked_at": "2026-12-09T09:38:27+02:00",
- "last_sweep_at": "2026-12-09T09:38:27+02:00"
+ "checked_at": "2026-12-09T10:12:13+02:00",
+ "last_sweep_at": "2026-12-09T10:12:13+02:00"
 }
