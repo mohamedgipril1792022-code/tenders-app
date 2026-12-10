@@ -75,6 +75,13 @@ button.fl{background:#2ecc8f;color:#04210f;border:0;border-radius:10px;padding:8
 button.fl.done{background:transparent;color:var(--ok);border:1px solid var(--ok);cursor:default}
 body.emb h1{display:none}
 body.emb header{padding-top:8px}
+.blk{display:grid;gap:0}
+.blkh{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;color:var(--tx);font:inherit;font-weight:800;font-size:16px;text-align:right;width:100%}
+button.blkh{cursor:pointer}
+.blkh small{color:var(--mut);font-weight:600;font-size:13px}
+.blkh .arw{margin-inline-start:auto;color:var(--mut);font-size:13px;font-weight:600}
+.blkb{display:grid;gap:12px}
+.nw{background:var(--ok);color:#04210f;border-radius:7px;padding:1px 8px;font-size:12px;font-weight:800;margin-inline-start:6px}
 </style>
 <script>(function(){var r=document.documentElement;function g(){var t=null;try{t=localStorage.getItem('tr-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches)?'light':'dark';return t}
 function ap(){r.setAttribute('data-theme',g())}ap();window.addEventListener('storage',function(e){if(e.key==='tr-theme')ap()})})();</script>
@@ -97,7 +104,7 @@ const $=s=>document.querySelector(s);
 const AR='٠١٢٣٤٥٦٧٨٩';
 const toAr=s=>String(s).replace(/\d/g,d=>AR[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let DATA=[],country='الكل';
+let DATA=[],country='مصر';let otherOpen=false;try{otherOpen=localStorage.getItem('mnq-other')==='1'}catch(e){}
 let UPD=null,SWEEP=null;
 function plural(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10)?toAr(n)+' '+few:toAr(n)+' '+many}
 function ago(ms){const m=Math.floor(ms/6e4);if(m<1)return 'الآن';if(m<60)return 'منذ '+plural(m,'دقيقة','دقيقتين','دقائق','دقيقة');
@@ -116,6 +123,7 @@ function pd(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(
 function fmt(s){const d=pd(s);return d?toAr(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()):'—'}
 function today(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
 function left(t){const c=pd(t.closing);return c?Math.round((c-today())/864e5):null}
+function isNew7(t){const d=pd(t.published);if(!d)return false;const n=(today()-d)/864e5;return n>=0&&n<=7}
 function cls(n){return n===null?'':n<0?'closed':n<=3?'red':n<=7?'amb':'ok'}
 function label(n){if(n===null)return['—','غير محدد'];if(n<0)return['انتهت','قفل '+toAr(-n)+' يوم'];if(n===0)return['اليوم','آخر يوم'];if(n===1)return['غدًا','يوم واحد'];if(n===2)return['يومين','متبقي'];return[toAr(n)+' أيام','متبقي']}
 function isUrl(u){try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch(e){return false}}
@@ -146,19 +154,37 @@ function render(){
     const off=ST.hide.includes(c),n=visAll.filter(t=>catOf(t)===c).length;
     return '<span class="cc'+(off?' off':'')+'"><button class="chip'+(catF===c&&!off?' on':'')+'" data-cat="'+c+'">'+c+'<small>'+toAr(n)+'</small></button><button class="x" data-hide="'+c+'" title="'+(off?'إظهار':'إخفاء')+' '+c+'" aria-label="'+(off?'إظهار':'إخفاء')+' '+c+'">'+(off?'👁':'🙈')+'</button></span>'}).join('');
   $('#sts').innerHTML=[['الكل','الكل'],...STS].map(([k,n])=>{const c=k==='الكل'?base.length:base.filter(t=>stOf(t)===k).length;return '<button class="chip'+(stF===k?' on':'')+'" data-st="'+k+'">'+n+'<small>'+toAr(c)+'</small></button>'}).join('');
-  const rows=base.filter(t=>(country==='الكل'||t.country===country)&&(catF==='الكل'||catOf(t)===catF)&&(stF==='الكل'||stOf(t)===stF)&&(!q||[t.title,t.entity,t.number,t.country].join(' ').toLowerCase().includes(q)));
-  rows.sort((a,b)=>{const sa=ST.star[tid(a)]?0:1,sb=ST.star[tid(b)]?0:1;if(sa!==sb)return sa-sb;const ia=ORDER.indexOf(a.country),ib=ORDER.indexOf(b.country);const ca=left(a)<0?1:0,cb=left(b)<0?1:0;if(ca!==cb)return ca-cb;if(country==='الكل'&&ia!==ib)return (ia<0?99:ia)-(ib<0?99:ib);const la=left(a),lb=left(b);return (la===null?9e9:la)-(lb===null?9e9:lb)});
+  const mF=t=>(catF==='الكل'||catOf(t)===catF)&&(stF==='الكل'||stOf(t)===stF)&&(!q||[t.title,t.entity,t.number,t.country].join(' ').toLowerCase().includes(q));
+  const rows0=base.filter(mF);
+  const two=country==='الكل'||country==='مصر';
+  const rows=two?rows0:rows0.filter(t=>t.country===country);
+  const srt=(a,b)=>{const sa=ST.star[tid(a)]?0:1,sb=ST.star[tid(b)]?0:1;if(sa!==sb)return sa-sb;
+    const ca=left(a)<0?1:0,cb=left(b)<0?1:0;if(ca!==cb)return ca-cb;
+    const pa=pd(a.published),pb=pd(b.published),ta=pa?pa.getTime():-9e15,tb=pb?pb.getTime():-9e15;
+    if(ta!==tb)return tb-ta;
+    const la=left(a),lb=left(b);return (la===null?9e9:la)-(lb===null?9e9:lb)};
+  rows0.sort(srt);
   const hid=ST.hide.length?' · '+toAr(DATA.filter(t=>ST.hide.includes(catOf(t))&&(sc||(left(t)===null||left(t)>=0))).length)+' مخفية':'';
   $('#cnt').textContent=toAr(rows.length)+' مناقصة'+hid;
-  $('#list').innerHTML=rows.length?rows.map(t=>{const n=left(t),[big,small]=label(n),id=tid(t),star=!!ST.star[id],stk=stOf(t),dd=ST.docs[id]||{},dn=DOCS.filter(d=>dd[d]).length;
+  const cardHTML=t=>{const n=left(t),[big,small]=label(n),id=tid(t),star=!!ST.star[id],stk=stOf(t),dd=ST.docs[id]||{},dn=DOCS.filter(d=>dd[d]).length;
     const fee=[t.fee,t.deposit].filter(Boolean).map(esc).join(' · ');
-    return '<article class="card '+cls(n)+(star?' star':'')+'" data-id="'+esc(id)+'"><div class="top"><div><button class="starb'+(star?' on':'')+'" data-star="'+esc(id)+'" aria-label="'+(star?'إلغاء المتابعة':'متابعة')+'" title="'+(star?'إلغاء المتابعة':'متابعة')+'">'+(star?'★':'☆')+'</button><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span></div>'
+    return '<article class="card '+cls(n)+(star?' star':'')+'" data-id="'+esc(id)+'"><div class="top"><div><button class="starb'+(star?' on':'')+'" data-star="'+esc(id)+'" aria-label="'+(star?'إلغاء المتابعة':'متابعة')+'" title="'+(star?'إلغاء المتابعة':'متابعة')+'">'+(star?'★':'☆')+'</button><span class="ctry">'+esc(t.country)+'</span> <span class="no">'+esc(t.number||'')+'</span>'+(isNew7(t)?'<span class="nw">جديد</span>':'')+'</div>'
     +'<div class="dead"><b>'+esc(big)+'</b><span>'+esc(small)+' · يقفل '+fmt(t.closing)+'</span></div></div>'
     +'<div class="ttl">'+(isUrl(t.tender_url||t.url)?'<a class="ttla" href="'+esc(t.tender_url||t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.title)+'</a>':esc(t.title))+'</div><div class="ent">🏛 '+esc(t.entity||'—')+'</div>'
     +'<div class="tl"><span class="cat">'+esc(catOf(t))+'</span><select class="st s-'+stk+'" data-sel="'+esc(id)+'" aria-label="حالة التقديم">'+STS.map(([k,nm])=>'<option value="'+k+'"'+(k===stk?' selected':'')+'>'+nm+'</option>').join('')+'</select></div>'
     +'<div class="meta"><span>📅 النشر: <b>'+fmt(t.published)+'</b></span><span>⏳ القفل: <b>'+fmt(t.closing)+'</b></span>'+(fee?'<span>💰 <b>'+fee+'</b></span>':'')+'</div>'
     +'<details class="docs" data-det="'+esc(id)+'"'+(OPEN.has(id)?' open':'')+'><summary>📋 المستندات المطلوبة ('+toAr(dn)+'/'+toAr(DOCS.length)+')</summary>'+DOCS.map(d=>'<label><input type="checkbox" data-doc="'+esc(id)+'" data-k="'+esc(d)+'"'+(dd[d]?' checked':'')+'> '+d+'</label>').join('')+'</details>'
-    +'<div class="acts">'+(isUrl(t.booklet_url)?'<a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>':'')+(isUrl(t.tender_url||t.url)?'<a class="go" href="'+esc(t.tender_url||t.url)+'" target="_blank" rel="noopener noreferrer">🔗 فتح المناقصة ↗</a>':'')+(isUrl(t.portal_url)&&t.portal_url!==(t.tender_url||t.url)?'<a class="bk" href="'+esc(t.portal_url)+'" target="_blank" rel="noopener noreferrer">الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button>'+(isFol(id)?'<button class="fl done" type="button" disabled>✓ في متابعتي</button>':'<button class="fl" type="button" data-fl="'+esc(id)+'">➕ تابِعها</button>')+'</div></article>'}).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+    +'<div class="acts">'+(isUrl(t.booklet_url)?'<a class="bk" href="'+esc(t.booklet_url)+'" target="_blank" rel="noopener noreferrer">📘 كراسة الشروط</a>':'')+(isUrl(t.tender_url||t.url)?'<a class="go" href="'+esc(t.tender_url||t.url)+'" target="_blank" rel="noopener noreferrer">🔗 فتح المناقصة ↗</a>':'')+(isUrl(t.portal_url)&&t.portal_url!==(t.tender_url||t.url)?'<a class="bk" href="'+esc(t.portal_url)+'" target="_blank" rel="noopener noreferrer">الصفحة الرسمية ↗</a>':'')+shareBtns(t)+'<button type="button" class="sh" data-img="'+esc(id)+'">🖼 بطاقة صورة</button>'+(isFol(id)?'<button class="fl done" type="button" disabled>✓ في متابعتي</button>':'<button class="fl" type="button" data-fl="'+esc(id)+'">➕ تابِعها</button>')+'</div></article>'};
+  let html='';
+  if(two){
+    const eg=rows0.filter(t=>t.country==='مصر'),ot=rows0.filter(t=>t.country!=='مصر');
+    if(eg.length)html+='<section class="blk"><h2 class="blkh">🇪🇬 مصر <small>'+toAr(eg.length)+'</small></h2><div class="blkb">'+eg.map(cardHTML).join('')+'</div></section>';
+    if(ot.length)html+='<section class="blk"><button type="button" class="blkh" data-blk="1" aria-expanded="'+(otherOpen?'true':'false')+'">🌍 دول تانية <small>'+toAr(ot.length)+'</small><span class="arw">'+(otherOpen?'▲ إخفاء':'▼ إظهار')+'</span></button><div class="blkb"'+(otherOpen?'':' hidden')+'>'+ot.map(cardHTML).join('')+'</div></section>';
+    if(!html)html='<div class="empty">مفيش مناقصات مطابقة.</div>';
+  }else{
+    html=rows.length?rows.map(cardHTML).join(''):'<div class="empty">مفيش مناقصات مطابقة.</div>';
+  }
+  $('#list').innerHTML=html;
 }
 function wrap(ctx,text,maxW){const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const tr=line?line+' '+w:w;if(ctx.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr});out.push(line)});return out}
 function wrapChars(ctx,text,maxW){const out=[];let line='';for(const ch of String(text)){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -187,8 +213,9 @@ function saveCard(t){
   if(window.Android&&Android.saveImage){try{Android.saveImage(c.toDataURL('image/png').split(',')[1],name)}catch(e){note('⚠ تعذّر حفظ الصورة')}return}
   c.toBlob(b=>{if(!b){note('⚠ تعذّر حفظ الصورة');return}const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note('✓ اتحفظت صورة البطاقة')},'image/png')}
 const byId=id=>DATA.find(t=>tid(t)===id);
-$('#list').addEventListener('click',e=>{const s=e.target.closest('[data-star]'),im=e.target.closest('[data-img]');
-  if(s){const id=s.dataset.star;if(ST.star[id])delete ST.star[id];else ST.star[id]=1;saveST();render()}
+$('#list').addEventListener('click',e=>{const s=e.target.closest('[data-star]'),im=e.target.closest('[data-img]'),bl=e.target.closest('[data-blk]');
+  if(bl){otherOpen=!otherOpen;try{localStorage.setItem('mnq-other',otherOpen?'1':'0')}catch(err){}render()}
+  else if(s){const id=s.dataset.star;if(ST.star[id])delete ST.star[id];else ST.star[id]=1;saveST();render()}
   else if(im){const t=byId(im.dataset.img);if(t)saveCard(t)}});
 $('#list').addEventListener('change',e=>{const sel=e.target.closest('[data-sel]'),ck=e.target.closest('[data-doc]');
   if(sel){ST.status[sel.dataset.sel]=sel.value;saveST();render()}
