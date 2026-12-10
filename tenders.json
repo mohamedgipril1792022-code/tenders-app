@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-09T10:12:13+02:00",
-  "updated_at": "2026-12-09T10:12:13+02:00",
+  "updated_at": "2026-12-10T16:20:40+02:00",
   "tenders": [
     {
       "id": "eg-nasser-bank-audit-2026",
@@ -45,20 +45,6 @@
       "booklet_url": "https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/28bb740c6b2107de0f83b234a8d2ef77/51d97507d1ff28adfb76c0cd4c17175a"
     },
     {
-      "id": "iq-ago-fy2025-external-audit",
-      "country": "العراق",
-      "number": "FY2025 External Audit",
-      "title": "AGO - Independent External Audit Services for FY2025 Financial Statements (Erbil)",
-      "entity": "Aid Gate Organization for Economic Development (AGO)",
-      "published": "2026-11-25",
-      "closing": "2026-12-10",
-      "fee": "0 (مجاني)",
-      "deposit": "",
-      "url": "https://www.ngosjobs-bids.com/index.php/bids/6209-njb6209-ago-independent-external-audit-services-for-fy2025-financial-statements",
-      "category": "External Audit",
-      "booklet_url": "https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/67d8855441b2b449c0329bf9b5e49306/00a32e91c16e5222669df4b59eadffaa"
-    },
-    {
       "id": "tn-tuneps-20261200035",
       "country": "تونس",
       "number": "20261200035",
@@ -73,6 +59,6 @@
       "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
     }
   ],
-  "checked_at": "2026-12-10T15:49:51+02:00",
-  "last_sweep_at": "2026-12-10T15:49:51+02:00"
+  "checked_at": "2026-12-10T16:20:40+02:00",
+  "last_sweep_at": "2026-12-10T16:20:40+02:00"
 }
