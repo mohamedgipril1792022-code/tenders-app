@@ -1,4 +1,4 @@
-const C='mnq-shell-v1',F=['./','index.html','feed.html','tracker.html','tenders.json'];
+const C='mnq-shell-v2',F=['./','index.html','feed.html','tracker.html','tenders.json'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
