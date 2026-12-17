@@ -43,5 +43,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create lawbot-v0.1.0 "lawbot-win/dist/LawToWord.exe" --title "LawToWord v0.1.0" --notes "PDF and photos to editable Arabic Word (Windows)"
-          if ($LASTEXITCODE -ne 0) { gh release upload lawbot-v0.1.0 "lawbot-win/dist/LawToWord.exe" --clobber }
+          gh release create lawbot-v0.1.0 "dist/LawToWord.exe" --title "LawToWord v0.1.0" --notes "PDF and photos to editable Arabic Word (Windows)"
+          if ($LASTEXITCODE -ne 0) { gh release upload lawbot-v0.1.0 "dist/LawToWord.exe" --clobber }
