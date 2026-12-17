@@ -173,12 +173,28 @@ def _tesseract_page(image_path, lang=None):
 
 
 def ocr_image_rows(image_path, engine="auto"):
-    """OCR one image file into rows of words (reading order)."""
-    if engine in ("auto", "vision") and vision_key() and vision_left() > 0:
+    """OCR one image file into rows of words (reading order).
+
+    Order: Windows built-in OCR (free, local, best on Arabic scans), then
+    Google Vision when a key is configured and the month is not used up, then
+    Tesseract as the last resort.
+    """
+    want = (engine or os.environ.get("OCR_ENGINE", "auto")).lower()
+    if want in ("auto", "win", "windows"):
+        try:
+            from . import ocr_win
+            rows = ocr_win.ocr_image_rows(image_path)
+            if rows:
+                return rows, "windows"
+        except Exception:
+            pass
+        if want in ("win", "windows"):
+            return [], "windows-failed"
+    if want in ("auto", "vision") and vision_key() and vision_left() > 0:
         res = _vision_page(image_path)
         if res and "rows" in res:
             return res["rows"], "vision"
-        if engine == "vision":
+        if want == "vision":
             return [], "vision-failed"
     res = _tesseract_page(image_path)
     return res["rows"], "tesseract"

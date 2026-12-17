@@ -157,6 +157,24 @@ class MainWindow(QMainWindow):
         key_row.addWidget(self.key_edit, 1)
         root.addLayout(key_row)
 
+        from pdfdocx import ocr as _ocr, ocr_win as _ocr_win
+        try:
+            ok, msg = _ocr_win.engine_info()
+        except Exception as exc:
+            ok, msg = False, "قارئ ويندوز غير متاح: %s" % exc
+        if ok and not self.key_edit.text().strip():
+            engine_line = "المحرك: %s" % msg
+        elif ok:
+            engine_line = "المحرك: %s — ومفتاح Vision موجود كاحتياط" % msg
+        elif self.key_edit.text().strip():
+            engine_line = "المحرك: Vision (مفتاح موجود) — %s" % msg
+        else:
+            engine_line = "المحرك: Tesseract — %s" % msg
+        self.engine_label = QLabel(engine_line)
+        self.engine_label.setStyleSheet("color: #0b6b2f; font-size: 11px;" if ok else "color: #a33; font-size: 11px;")
+        self.engine_label.setWordWrap(True)
+        root.addWidget(self.engine_label)
+
         hint = QLabel("بمفتاح Vision الأرقام والعربي أدق بكتير — من غيره البرنامج بيقرا بـTesseract.")
         hint.setStyleSheet("color: #777; font-size: 11px;")
         root.addWidget(hint)
