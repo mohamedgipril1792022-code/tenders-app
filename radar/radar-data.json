@@ -1,21 +1,6 @@
 {
- "rev": "2026-12-10T16:20:40+02:00",
+ "rev": "2026-12-18T00:02:22+02:00",
  "tenders": [
-  {
-   "id": "eg-nasser-bank-audit-2026",
-   "c": "eg",
-   "cat": "External Audit",
-   "t": "التعاقد مع أحد مراقبي الحسابات لمراجعة القوائم المالية للبنك والتعاقد مع مستشار مالي لتطبيق معيار 47",
-   "d": "2026-12-17",
-   "url": "https://gcs.digitalegypt.gov.eg/Landing/Tenders?tenderName=%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D9%89%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA",
-   "conf": "ok",
-   "src": "البوابة العامة للمشتريات الحكومية (GCS) — بحث «مراقبى الحسابات»",
-   "org": "الهيئة العامة لبنك ناصر الاجتماعي",
-   "ref": "27",
-   "fee": "غير محدد",
-   "bond": "غير محدد",
-   "how": "العملية رقم 27 على بوابة GCS. التفاصيل والكراسة من البوابة (رابط البحث بالكلمة المطابقة؛ GCS مالوش رابط مباشر لكل عملية)."
-  },
   {
    "id": "eg-agri-ext-audit-2026-28",
    "c": "eg",
@@ -30,20 +15,6 @@
    "fee": "غير محدد",
    "bond": "غير محدد",
    "how": "الوثائق والنماذج: starifad@gmail.com أو واتساب 01019900348 أو مقر المشروع بالعامرية. اختيار QCBS. آخر موعد ٢٠/١٢/٢٠٢٦ ١٢:٠٠ القاهرة، مؤكد من إعلان الأهرام الأصلي."
-  },
-  {
-   "id": "iq-irw-it2026017",
-   "c": "iq",
-   "cat": "External Audit",
-   "t": "IRW - External Statutory Audit Services FY 2026 (Erbil)",
-   "d": "2026-12-17",
-   "url": "https://www.ngosjobs-bids.com/index.php/bids/6218-njb6218-irw-external-statutory-audit-services-fy-2026",
-   "conf": "ok",
-   "src": "رادار المناقصات (NGOs Jobs and Tenders)",
-   "org": "IRW-Iraq",
-   "ref": "IT2026017",
-   "fee": "0 (مجاني)",
-   "how": "كراسة الشروط/TOR: https://www.ngosjobs-bids.com/index.php/submit-tender/submission-view-file/28bb740c6b2107de0f83b234a8d2ef77/51d97507d1ff28adfb76c0cd4c17175a"
   },
   {
    "id": "tn-tuneps-20261200035",
@@ -166,6 +137,6 @@
    "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
   }
  ],
- "checked_at": "2026-12-17T23:31:37+02:00",
- "last_sweep_at": "2026-12-17T23:31:37+02:00"
+ "checked_at": "2026-12-18T00:02:22+02:00",
+ "last_sweep_at": "2026-12-18T00:02:22+02:00"
 }
