@@ -1,21 +1,7 @@
 {
- "updated": "2026-12-18T00:02:22+02:00",
- "updated_at": "2026-12-18T00:02:22+02:00",
+ "updated": "2026-12-21T00:10:56+02:00",
+ "updated_at": "2026-12-21T00:10:56+02:00",
  "tenders": [
-  {
-   "id": "eg-agri-ext-audit-2026-28",
-   "country": "مصر",
-   "number": "EGY-2000002202-0064-CS-QCBS",
-   "title": "اختيار مكتب مراجعة مالية خارجي مستقل لمراجعة القوائم المالية لمشروع زراعي عن سنتين ماليتين - صعيد مصر",
-   "entity": "وزارة الزراعة",
-   "published": "2026-12-04",
-   "closing": "2026-12-20",
-   "fee": "غير محدد",
-   "deposit": "غير محدد",
-   "url": "https://egtenders.com/tender/1451945",
-   "category": "External Audit",
-   "booklet_url": null
-  },
   {
    "id": "tn-tuneps-20261200035",
    "country": "تونس",
@@ -31,6 +17,6 @@
    "booklet_url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035"
   }
  ],
- "checked_at": "2026-12-20T23:40:06+02:00",
- "last_sweep_at": "2026-12-20T23:40:06+02:00"
+ "checked_at": "2026-12-21T00:10:56+02:00",
+ "last_sweep_at": "2026-12-21T00:10:56+02:00"
 }
