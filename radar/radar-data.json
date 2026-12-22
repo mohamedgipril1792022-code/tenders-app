@@ -1,127 +1,127 @@
 {
- "rev": "2026-12-21T00:10:56+02:00",
- "tenders": [
-  {
-   "id": "tn-tuneps-20261200035",
-   "c": "tn",
-   "cat": "Feasibility Study",
-   "t": "L’élaboration de l’étude de faisabilité d’un projet d’aménagement urbain de 127 Hectares dans la zone du Lac Sud de Tunis",
-   "d": "2027-01-05",
-   "url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035",
-   "conf": "ok",
-   "src": "رادار المناقصات (البحث اليومي)",
-   "org": "Société des Etudes et de Promotion de Tunis Sud",
-   "ref": "20261200035",
-   "fee": "0 (مجاني)",
-   "bond": "0 (تعهد شخصي وتضامني)",
-   "how": "كراسة الشروط مجانية (PDF): https://www.tuneps.tn/portail/offres/details/140912/20261200035 — مناقصة على مرحلتين: العروض الفنية حتى 05/01/2027 10:00، والعروض النهائية حتى 31/03/2027 10:00"
-  }
- ],
- "checks": {
-  "eg": "2026-12-06",
-  "tn": "2026-12-06",
-  "ye": "2026-12-06",
-  "iq": "2026-12-06",
-  "jo": "2026-12-06"
- },
- "report": {
-  "eg": {
-   "src": [
-    "رادار المناقصات"
-   ],
-   "note": "مفيش مناقصات تدقيق مفتوحة حالياً؛ المناقصة 6/2026/2027 (صندوق تطوير التعليم) انتهى موعدها 1 ديسمبر واتشالت من النتائج الرسمية"
+  "rev": "2026-12-21T00:10:56+02:00",
+  "tenders": [
+    {
+      "id": "tn-tuneps-20261200035",
+      "c": "tn",
+      "cat": "Feasibility Study",
+      "t": "L’élaboration de l’étude de faisabilité d’un projet d’aménagement urbain de 127 Hectares dans la zone du Lac Sud de Tunis",
+      "d": "2027-01-05",
+      "url": "https://www.tuneps.tn/portail/offres/details/140912/20261200035",
+      "conf": "ok",
+      "src": "رادار المناقصات (البحث اليومي)",
+      "org": "Société des Etudes et de Promotion de Tunis Sud",
+      "ref": "20261200035",
+      "fee": "0 (مجاني)",
+      "bond": "0 (تعهد شخصي وتضامني)",
+      "how": "كراسة الشروط مجانية (PDF): https://www.tuneps.tn/portail/offres/details/140912/20261200035 — مناقصة على مرحلتين: العروض الفنية حتى 05/01/2027 10:00، والعروض النهائية حتى 31/03/2027 10:00"
+    }
+  ],
+  "checks": {
+    "eg": "2026-12-06",
+    "tn": "2026-12-06",
+    "ye": "2026-12-06",
+    "iq": "2026-12-06",
+    "jo": "2026-12-06"
   },
-  "tn": {
-   "src": [
-    "رادار المناقصات"
-   ],
-   "note": "اتأكد 2 ديسمبر عن طريق المتصفح: المناقصة مفتوحة، القفل 9 ديسمبر 9:00 ص، كراسة الشروط مجانية (تصحيح الكراسة الأصلية منشور 9 نوفمبر). TUNEPS بيفتح بس من المتصفح السحابي عندنا (بطيء ~90 ثانية)، الموقع شغال تمام."
+  "report": {
+    "eg": {
+      "src": [
+        "رادار المناقصات"
+      ],
+      "note": "مفيش مناقصات تدقيق مفتوحة حالياً؛ المناقصة 6/2026/2027 (صندوق تطوير التعليم) انتهى موعدها 1 ديسمبر واتشالت من النتائج الرسمية"
+    },
+    "tn": {
+      "src": [
+        "رادار المناقصات"
+      ],
+      "note": "اتأكد 2 ديسمبر عن طريق المتصفح: المناقصة مفتوحة، القفل 9 ديسمبر 9:00 ص، كراسة الشروط مجانية (تصحيح الكراسة الأصلية منشور 9 نوفمبر). TUNEPS بيفتح بس من المتصفح السحابي عندنا (بطيء ~90 ثانية)، الموقع شغال تمام."
+    },
+    "ye": {
+      "src": [
+        "sanaacenter.org/jobs"
+      ],
+      "note": "اتضافت بعد ما فاتت المسح الأول (المصدر كان مش مغطّى)"
+    },
+    "iq": {
+      "src": [
+        "ngosjobs-bids.com"
+      ],
+      "note": "3 مناقصات مراجعة خارجية لمنظمات في أربيل"
+    }
   },
-  "ye": {
-   "src": [
-    "sanaacenter.org/jobs"
-   ],
-   "note": "اتضافت بعد ما فاتت المسح الأول (المصدر كان مش مغطّى)"
-  },
-  "iq": {
-   "src": [
-    "ngosjobs-bids.com"
-   ],
-   "note": "3 مناقصات مراجعة خارجية لمنظمات في أربيل"
-  }
- },
- "rejected": [
-  {
-   "id": "jo-tenderjo-1431955",
-   "t": "Audit of the buyer Company Accounts (تدقيق حسابات الشركة المشترية)",
-   "org": "جهة أردنية معلنة (غير ظاهرة بدون حساب)",
-   "c": "jo",
-   "cat": "External Audit",
-   "d": "2026-12-09",
-   "url": "https://www.tenderjo.com/tender/1431955/audit-of-the-buyer-company-accounts?lang=en",
-   "reason": "مستبعد حسب القاعدة: تفاصيل العطاء والوثائق والجهة محتاجة حساب على TenderJO (اشتراك)"
-  },
-  {
-   "id": "jo-tenderjo-1427386",
-   "t": "Purchase of external audit services for the university and the funds department",
-   "org": "جامعة أردنية (غير ظاهرة بدون حساب)",
-   "c": "jo",
-   "cat": "External Audit",
-   "d": "2026-11-26",
-   "url": "https://www.tenderjo.com/tender/1427386/purchase-of-external-audit-services-for-the-university-and-the-funds-department?lang=en",
-   "reason": "مستبعد حسب القاعدة: تفاصيل ووثائق محتاجة حساب TenderJO؛ وكمان آخر موعد 26/11/2026 فات"
-  },
-  {
-   "id": "bh-tenderbh-1450750",
-   "t": "Providing Audit and Review Services to the announcing entity 2027-2028 (تقديم خدمات التدقيق والمراجعة للجهة المعلنة)",
-   "org": "جهة بحرينية معلنة (غير ظاهرة بدون حساب)",
-   "c": "bh",
-   "cat": "External Audit",
-   "d": "2026-12-20",
-   "url": "https://www.tenderbh.com/tender/1450750/providing-audit-and-review-services-to-the-buyer-2027-2028",
-   "reason": "مستبعد حسب القاعدة: الجهة والتفاصيل والوثائق محتاجة تسجيل دخول على tenderbh.com"
-  },
-  {
-   "id": "eg-hafiz-7013",
-   "t": "Recruitment of an external auditor for the 2025, 2026 and 2027 financial years",
-   "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
-   "c": "eg",
-   "cat": "External Audit",
-   "d": "",
-   "url": "https://privatesector.moic.gov.eg/en/tenders/7013",
-   "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
-  },
-  {
-   "id": "eg-hafiz-5369",
-   "t": "Recruitment of an external auditor for the accounting and financial audit of FY2025-2027 of the Human Capital Project (HCP)",
-   "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
-   "c": "eg",
-   "cat": "External Audit",
-   "d": "",
-   "url": "https://privatesector.moic.gov.eg/en/tenders/5369",
-   "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
-  },
-  {
-   "id": "iq-moc-hawizeh-audit-2026",
-   "t": "Providing Independent Audit Services for the Hawizeh Project for the Years 2026-2028",
-   "org": "Maysan Oil Company (شركة نفط ميسان)",
-   "c": "iq",
-   "cat": "External Audit",
-   "d": "2026-12-17",
-   "url": "https://www.tenderspedia.com/details/providing-independent-audit-services-hawizeh-153248316/",
-   "reason": "مستبعد حسب القاعدة: كراسة الشروط مش متاحة مجاناً - التفاصيل والوثائق محتاجة تسجيل دخول في مواقع التجميع (tenderspedia/iraqrfp) والإعلان الأصلي مش متاح بدون اشتراك"
-  },
-  {
-   "id": "iq-boc-prj-26-2362-d",
-   "t": "BOC Audit Consultant Services - نطاق خدمات الاستشاري التدقيقي لشركة نفط البصرة",
-   "org": "Basra Oil Company (شركة نفط البصرة) - المشتريات الخارجية",
-   "c": "iq",
-   "cat": "Financial Advisory",
-   "d": "2026-12-15",
-   "url": "https://freetender.net/tender/boc-audit-consultant-services-iq-92cb1e0e-6f47-4d44-bd87-e84da006e8e3",
-   "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
-  }
- ],
- "checked_at": "2026-12-22T06:23:41+02:00",
- "last_sweep_at": "2026-12-22T06:23:41+02:00"
+  "rejected": [
+    {
+      "id": "jo-tenderjo-1431955",
+      "t": "Audit of the buyer Company Accounts (تدقيق حسابات الشركة المشترية)",
+      "org": "جهة أردنية معلنة (غير ظاهرة بدون حساب)",
+      "c": "jo",
+      "cat": "External Audit",
+      "d": "2026-12-09",
+      "url": "https://www.tenderjo.com/tender/1431955/audit-of-the-buyer-company-accounts?lang=en",
+      "reason": "مستبعد حسب القاعدة: تفاصيل العطاء والوثائق والجهة محتاجة حساب على TenderJO (اشتراك)"
+    },
+    {
+      "id": "jo-tenderjo-1427386",
+      "t": "Purchase of external audit services for the university and the funds department",
+      "org": "جامعة أردنية (غير ظاهرة بدون حساب)",
+      "c": "jo",
+      "cat": "External Audit",
+      "d": "2026-11-26",
+      "url": "https://www.tenderjo.com/tender/1427386/purchase-of-external-audit-services-for-the-university-and-the-funds-department?lang=en",
+      "reason": "مستبعد حسب القاعدة: تفاصيل ووثائق محتاجة حساب TenderJO؛ وكمان آخر موعد 26/11/2026 فات"
+    },
+    {
+      "id": "bh-tenderbh-1450750",
+      "t": "Providing Audit and Review Services to the announcing entity 2027-2028 (تقديم خدمات التدقيق والمراجعة للجهة المعلنة)",
+      "org": "جهة بحرينية معلنة (غير ظاهرة بدون حساب)",
+      "c": "bh",
+      "cat": "External Audit",
+      "d": "2026-12-20",
+      "url": "https://www.tenderbh.com/tender/1450750/providing-audit-and-review-services-to-the-buyer-2027-2028",
+      "reason": "مستبعد حسب القاعدة: الجهة والتفاصيل والوثائق محتاجة تسجيل دخول على tenderbh.com"
+    },
+    {
+      "id": "eg-hafiz-7013",
+      "t": "Recruitment of an external auditor for the 2025, 2026 and 2027 financial years",
+      "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
+      "c": "eg",
+      "cat": "External Audit",
+      "d": "",
+      "url": "https://privatesector.moic.gov.eg/en/tenders/7013",
+      "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
+    },
+    {
+      "id": "eg-hafiz-5369",
+      "t": "Recruitment of an external auditor for the accounting and financial audit of FY2025-2027 of the Human Capital Project (HCP)",
+      "org": "منصة حافز - وزارة التخطيط والتعاون الدولي (HAFIZ)",
+      "c": "eg",
+      "cat": "External Audit",
+      "d": "",
+      "url": "https://privatesector.moic.gov.eg/en/tenders/5369",
+      "reason": "مستبعد حسب القاعدة: منصة حافز للمشتركين فقط - الصفحة بتحول لتسجيل الدخول"
+    },
+    {
+      "id": "iq-moc-hawizeh-audit-2026",
+      "t": "Providing Independent Audit Services for the Hawizeh Project for the Years 2026-2028",
+      "org": "Maysan Oil Company (شركة نفط ميسان)",
+      "c": "iq",
+      "cat": "External Audit",
+      "d": "2026-12-17",
+      "url": "https://www.tenderspedia.com/details/providing-independent-audit-services-hawizeh-153248316/",
+      "reason": "مستبعد حسب القاعدة: كراسة الشروط مش متاحة مجاناً - التفاصيل والوثائق محتاجة تسجيل دخول في مواقع التجميع (tenderspedia/iraqrfp) والإعلان الأصلي مش متاح بدون اشتراك"
+    },
+    {
+      "id": "iq-boc-prj-26-2362-d",
+      "t": "BOC Audit Consultant Services - نطاق خدمات الاستشاري التدقيقي لشركة نفط البصرة",
+      "org": "Basra Oil Company (شركة نفط البصرة) - المشتريات الخارجية",
+      "c": "iq",
+      "cat": "Financial Advisory",
+      "d": "2026-12-15",
+      "url": "https://freetender.net/tender/boc-audit-consultant-services-iq-92cb1e0e-6f47-4d44-bd87-e84da006e8e3",
+      "reason": "مستبعد حسب القاعدة: كراسة الشروط بـ 200 دولار تُشترى من شركة نفط البصرة أو عبر منصة itp.iq - مش متاحة مجاناً"
+    }
+  ],
+  "checked_at": "2026-12-22T06:56:45+02:00",
+  "last_sweep_at": "2026-12-22T06:56:45+02:00"
 }
